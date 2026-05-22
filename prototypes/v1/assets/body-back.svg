@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" fill="none">
+  <!-- Anatomical Back Body · Professional Training Style -->
+
+  <!-- Body outline / silhouette -->
+  <g id="body-back-outline" opacity="0.3">
+    <!-- Head -->
+    <ellipse cx="100" cy="32" rx="18" ry="22" fill="#2A3544"/>
+    <!-- Neck -->
+    <rect x="92" y="52" width="16" height="14" rx="4" fill="#2A3544"/>
+  </g>
+
+  <!-- Muscle Groups - Back View -->
+
+  <!-- Back / Pull Chain (背 / 拉链) - LOW fatigue 28% -->
+  <g class="body-region" data-muscle="back" opacity="0">
+    <!-- Traps -->
+    <path d="M82 60 Q88 56 100 56 Q112 56 118 60 L124 68 Q116 74 100 76 Q84 74 76 68 Z"
+          fill="#4A5566" opacity="0.5"/>
+    <!-- Left Lat -->
+    <path d="M68 80 Q72 76 78 78 L82 84 Q84 96 84 112 L82 132 Q80 144 76 150 Q72 148 70 140 L68 120 Q66 100 68 80Z"
+          fill="#4A5566" opacity="0.45"/>
+    <!-- Right Lat -->
+    <path d="M132 80 Q128 76 122 78 L118 84 Q116 96 116 112 L118 132 Q120 144 124 150 Q128 148 130 140 L132 120 Q134 100 132 80Z"
+          fill="#4A5566" opacity="0.45"/>
+    <!-- Left Rear Delt -->
+    <path d="M62 66 Q58 62 60 58 Q66 54 72 56 Q78 60 76 66 Q74 72 68 74 Q64 72 62 66Z"
+          fill="#4A5566" opacity="0.4"/>
+    <!-- Right Rear Delt -->
+    <path d="M138 66 Q142 62 140 58 Q134 54 128 56 Q122 60 124 66 Q126 72 132 74 Q136 72 138 66Z"
+          fill="#4A5566" opacity="0.4"/>
+    <!-- Rhomboids -->
+    <path d="M88 76 Q92 72 100 72 Q108 72 112 76 L112 108 Q108 114 100 114 Q92 114 88 108Z"
+          fill="#4A5566" opacity="0.35"/>
+    <!-- Lower back / Erectors -->
+    <path d="M90 118 Q94 116 100 116 Q106 116 110 118 L112 148 Q108 156 100 158 Q92 156 88 148Z"
+          fill="#4A5566" opacity="0.35"/>
+  </g>
+
+  <!-- Legs / Glute Chain (腿 / 臀链) - HIGH fatigue 88% -->
+  <g class="body-region" data-muscle="legs" opacity="0">
+    <!-- Glutes -->
+    <path d="M76 160 Q72 156 74 150 Q80 144 90 146 Q96 148 98 154 L98 168 Q94 174 86 174 Q78 172 76 160Z"
+          fill="#EF4444" opacity="0.85"/>
+    <path d="M124 160 Q128 156 126 150 Q120 144 110 146 Q104 148 102 154 L102 168 Q106 174 114 174 Q122 172 124 160Z"
+          fill="#EF4444" opacity="0.85"/>
+    <!-- Left Hamstring -->
+    <path d="M76 178 Q72 186 72 200 L72 240 Q72 260 74 272 L80 272 Q84 260 84 240 L84 200 Q84 186 82 178 Q80 174 76 178Z"
+          fill="#EF4444" opacity="0.75"/>
+    <!-- Right Hamstring -->
+    <path d="M124 178 Q128 186 128 200 L128 240 Q128 260 126 272 L120 272 Q116 260 116 240 L116 200 Q116 186 118 178 Q120 174 124 178Z"
+          fill="#EF4444" opacity="0.75"/>
+    <!-- Left Calf -->
+    <path d="M72 280 Q70 290 70 306 L70 340 Q70 358 72 370 L80 370 Q82 358 82 340 L82 306 Q82 290 80 280 Q78 276 72 280Z"
+          fill="#EF4444" opacity="0.55"/>
+    <!-- Right Calf -->
+    <path d="M128 280 Q130 290 130 306 L130 340 Q130 358 128 370 L120 370 Q118 358 118 340 L118 306 Q118 290 120 280 Q122 276 128 280Z"
+          fill="#EF4444" opacity="0.55"/>
+  </g>
+
+  <!-- Core (back view - erectors) - MID fatigue 62% (shown in back context) -->
+  <g class="body-region" data-muscle="core" opacity="0">
+    <!-- Spinal erectors visual -->
+    <path d="M96 120 Q98 118 100 118 Q102 118 104 120 L106 155 Q104 162 100 164 Q96 162 94 155Z"
+          fill="#FACC15" opacity="0.35"/>
+  </g>
+
+  <!-- Chest (back view - minimal) -->
+  <g class="body-region" data-muscle="chest" opacity="0">
+    <!-- Triceps (secondary push chain indicator) -->
+    <path d="M56 90 Q52 96 52 108 L52 134 Q52 144 54 150 L60 150 Q62 144 62 134 L62 108 Q62 96 60 90 Q58 86 56 90Z"
+          fill="#FB923C" opacity="0.4"/>
+    <path d="M144 90 Q148 96 148 108 L148 134 Q148 144 146 150 L140 150 Q138 144 138 134 L138 108 Q138 96 140 90 Q142 86 144 90Z"
+          fill="#FB923C" opacity="0.4"/>
+  </g>
+
+  <!-- Structural outlines for definition -->
+  <g stroke="#3A4B5C" stroke-width="0.8" fill="none" opacity="0.6">
+    <!-- Torso outline -->
+    <path d="M68 66 Q58 60 56 68 Q52 80 50 96 L48 120 Q46 140 48 160 L52 164 Q60 168 72 168 L80 166 Q88 164 92 162 L100 160 L108 162 Q112 164 120 166 L128 168 Q140 168 148 164 L152 160 Q154 140 152 120 L150 96 Q148 80 144 68 Q142 60 132 66"/>
+    <!-- Shoulder blades -->
+    <path d="M72 76 Q78 72 86 74 L88 80 Q88 96 86 108 Q82 112 76 108 Q72 100 72 76Z"/>
+    <path d="M128 76 Q122 72 114 74 L112 80 Q112 96 114 108 Q118 112 124 108 Q128 100 128 76Z"/>
+    <!-- Spine -->
+    <path d="M100 58 L100 160" stroke-dasharray="2,3"/>
+    <!-- Hip line -->
+    <path d="M72 168 Q84 172 100 172 Q116 172 128 168"/>
+    <!-- Left leg outline -->
+    <path d="M72 168 Q68 176 66 196 L66 240 Q66 268 68 286 Q70 296 72 310 L72 372 Q72 382 76 388 L82 388 Q86 382 86 372 L88 310 Q90 286 92 268 L94 240 Q96 210 94 186 Q92 172 88 168"/>
+    <!-- Right leg outline -->
+    <path d="M128 168 Q132 176 134 196 L134 240 Q134 268 132 286 Q130 296 128 310 L128 372 Q128 382 124 388 L118 388 Q114 382 114 372 L112 310 Q110 286 108 268 L106 240 Q104 210 106 186 Q108 172 112 168"/>
+    <!-- Arms -->
+    <path d="M56 68 Q50 76 48 90 L44 120 Q42 144 42 168 L42 188 Q42 196 46 200"/>
+    <path d="M144 68 Q150 76 152 90 L156 120 Q158 144 158 168 L158 188 Q158 196 154 200"/>
+  </g>
+
+  <!-- Muscle fiber detail lines -->
+  <g stroke="#3A4B5C" stroke-width="0.4" fill="none" opacity="0.3">
+    <!-- Trap fibers -->
+    <path d="M86 62 Q94 60 100 60 Q106 60 114 62"/>
+    <path d="M82 66 Q92 64 100 64 Q108 64 118 66"/>
+    <!-- Lat fibers -->
+    <path d="M70 88 Q74 86 78 88"/>
+    <path d="M70 100 Q74 98 78 100"/>
+    <path d="M70 112 Q74 110 78 112"/>
+    <path d="M130 88 Q126 86 122 88"/>
+    <path d="M130 100 Q126 98 122 100"/>
+    <path d="M130 112 Q126 110 122 112"/>
+    <!-- Glute fibers -->
+    <path d="M78 154 Q84 150 90 154"/>
+    <path d="M78 160 Q84 156 90 160"/>
+    <path d="M110 154 Q116 150 122 154"/>
+    <path d="M110 160 Q116 156 122 160"/>
+    <!-- Hamstring fibers -->
+    <path d="M74 200 Q78 198 82 200"/>
+    <path d="M74 220 Q78 218 82 220"/>
+    <path d="M74 240 Q78 238 82 240"/>
+    <path d="M118 200 Q122 198 126 200"/>
+    <path d="M118 220 Q122 218 126 220"/>
+    <path d="M118 240 Q122 238 126 240"/>
+  </g>
+</svg>

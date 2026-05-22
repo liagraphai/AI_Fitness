@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" fill="none">
+  <!-- Anatomical Front Body · Professional Training Style -->
+
+  <!-- Body outline / silhouette -->
+  <g id="body-front-outline" opacity="0.3">
+    <!-- Head -->
+    <ellipse cx="100" cy="32" rx="18" ry="22" fill="#2A3544"/>
+    <!-- Neck -->
+    <rect x="92" y="52" width="16" height="14" rx="4" fill="#2A3544"/>
+  </g>
+
+  <!-- Muscle Groups - Front View -->
+
+  <!-- Chest / Front Delts (胸 / 前三角) - HIGH fatigue 82% -->
+  <g class="body-region" data-muscle="chest" opacity="0">
+    <!-- Left Pec -->
+    <path d="M68 78 Q72 72 86 70 Q96 68 98 74 Q98 88 92 96 Q84 100 74 96 Q66 90 68 78Z"
+          fill="#FB923C" opacity="0.85"/>
+    <!-- Right Pec -->
+    <path d="M132 78 Q128 72 114 70 Q104 68 102 74 Q102 88 108 96 Q116 100 126 96 Q134 90 132 78Z"
+          fill="#FB923C" opacity="0.85"/>
+    <!-- Left Front Delt -->
+    <path d="M60 72 Q56 68 58 62 Q64 56 72 58 Q78 62 76 70 Q72 76 66 78 Q62 76 60 72Z"
+          fill="#FB923C" opacity="0.75"/>
+    <!-- Right Front Delt -->
+    <path d="M140 72 Q144 68 142 62 Q136 56 128 58 Q122 62 124 70 Q128 76 134 78 Q138 76 140 72Z"
+          fill="#FB923C" opacity="0.75"/>
+  </g>
+
+  <!-- Core (核心) - MID fatigue 62% -->
+  <g class="body-region" data-muscle="core" opacity="0">
+    <!-- Abs -->
+    <path d="M88 100 Q86 98 86 104 L86 148 Q86 156 92 160 L108 160 Q114 156 114 148 L114 104 Q114 98 112 100 Q106 96 100 96 Q94 96 88 100Z"
+          fill="#FACC15" opacity="0.6"/>
+    <!-- Obliques left -->
+    <path d="M74 100 Q72 104 72 112 L74 148 Q76 156 80 158 L86 158 L86 104 Q82 100 78 98 Q76 98 74 100Z"
+          fill="#FACC15" opacity="0.45"/>
+    <!-- Obliques right -->
+    <path d="M126 100 Q128 104 128 112 L126 148 Q124 156 120 158 L114 158 L114 104 Q118 100 122 98 Q124 98 126 100Z"
+          fill="#FACC15" opacity="0.45"/>
+  </g>
+
+  <!-- Legs / Glute Chain (腿 / 臀链) - HIGH fatigue 88% -->
+  <g class="body-region" data-muscle="legs" opacity="0">
+    <!-- Left Quad -->
+    <path d="M78 168 Q74 172 72 184 L70 220 Q68 240 70 260 Q72 272 76 280 L80 280 Q86 278 88 270 Q92 252 92 234 L92 200 Q92 182 88 172 Q84 166 78 168Z"
+          fill="#EF4444" opacity="0.8"/>
+    <!-- Right Quad -->
+    <path d="M122 168 Q126 172 128 184 L130 220 Q132 240 130 260 Q128 272 124 280 L120 280 Q114 278 112 270 Q108 252 108 234 L108 200 Q108 182 112 172 Q116 166 122 168Z"
+          fill="#EF4444" opacity="0.8"/>
+    <!-- Left Inner Thigh -->
+    <path d="M88 170 Q92 174 94 186 L96 230 Q96 248 94 260 L90 270 Q88 264 88 250 L86 210 Q86 186 88 170Z"
+          fill="#EF4444" opacity="0.6"/>
+    <!-- Right Inner Thigh -->
+    <path d="M112 170 Q108 174 106 186 L104 230 Q104 248 106 260 L110 270 Q112 264 112 250 L114 210 Q114 186 112 170Z"
+          fill="#EF4444" opacity="0.6"/>
+    <!-- Left Shin/Calf front -->
+    <path d="M74 288 Q72 296 72 310 L72 350 Q72 366 74 376 L80 376 Q82 366 82 350 L82 310 Q82 296 80 288 Q78 284 74 288Z"
+          fill="#EF4444" opacity="0.5"/>
+    <!-- Right Shin/Calf front -->
+    <path d="M126 288 Q128 296 128 310 L128 350 Q128 366 126 376 L120 376 Q118 366 118 350 L118 310 Q118 296 120 288 Q122 284 126 288Z"
+          fill="#EF4444" opacity="0.5"/>
+  </g>
+
+  <!-- Back / Pull Chain (背 / 拉链) - LOW fatigue 28% (minimal on front view) -->
+  <g class="body-region" data-muscle="back" opacity="0">
+    <!-- Forearms (minor pull chain indicator) -->
+    <path d="M54 110 Q50 116 48 128 L46 156 Q46 168 48 176 L54 176 Q56 168 56 156 L56 128 Q56 116 54 110Z"
+          fill="#4A5566" opacity="0.4"/>
+    <path d="M146 110 Q150 116 152 128 L154 156 Q154 168 152 176 L146 176 Q144 168 144 156 L144 128 Q144 116 146 110Z"
+          fill="#4A5566" opacity="0.4"/>
+  </g>
+
+  <!-- Structural outlines for definition -->
+  <g stroke="#3A4B5C" stroke-width="0.8" fill="none" opacity="0.6">
+    <!-- Torso outline -->
+    <path d="M68 66 Q58 60 56 68 Q52 80 50 96 L48 120 Q46 140 48 160 L52 164 Q60 168 72 168 L80 166 Q88 164 92 162 L100 160 L108 162 Q112 164 120 166 L128 168 Q140 168 148 164 L152 160 Q154 140 152 120 L150 96 Q148 80 144 68 Q142 60 132 66"/>
+    <!-- Shoulder line -->
+    <path d="M56 68 Q64 58 80 56 Q92 54 100 56 Q108 54 120 56 Q136 58 144 68"/>
+    <!-- Hip line -->
+    <path d="M72 168 Q84 172 100 172 Q116 172 128 168"/>
+    <!-- Left leg outline -->
+    <path d="M72 168 Q68 176 66 196 L66 240 Q66 268 68 286 Q70 296 72 310 L72 372 Q72 382 76 388 L82 388 Q86 382 86 372 L88 310 Q90 286 92 268 L94 240 Q96 210 94 186 Q92 172 88 168"/>
+    <!-- Right leg outline -->
+    <path d="M128 168 Q132 176 134 196 L134 240 Q134 268 132 286 Q130 296 128 310 L128 372 Q128 382 124 388 L118 388 Q114 382 114 372 L112 310 Q110 286 108 268 L106 240 Q104 210 106 186 Q108 172 112 168"/>
+    <!-- Arms -->
+    <path d="M56 68 Q50 76 48 90 L44 120 Q42 144 42 168 L42 188 Q42 196 46 200"/>
+    <path d="M144 68 Q150 76 152 90 L156 120 Q158 144 158 168 L158 188 Q158 196 154 200"/>
+  </g>
+
+  <!-- Anatomical detail lines (muscle fiber suggestions) -->
+  <g stroke="#3A4B5C" stroke-width="0.4" fill="none" opacity="0.35">
+    <!-- Pec fiber lines -->
+    <path d="M76 80 Q86 78 94 82"/>
+    <path d="M76 86 Q86 84 94 88"/>
+    <path d="M106 82 Q114 78 124 80"/>
+    <path d="M106 88 Q114 84 124 86"/>
+    <!-- Ab lines -->
+    <line x1="100" y1="104" x2="100" y2="156"/>
+    <line x1="88" y1="112" x2="112" y2="112"/>
+    <line x1="88" y1="124" x2="112" y2="124"/>
+    <line x1="88" y1="136" x2="112" y2="136"/>
+    <line x1="88" y1="148" x2="112" y2="148"/>
+    <!-- Quad lines -->
+    <path d="M78 180 Q80 210 78 240"/>
+    <path d="M84 180 Q86 210 84 240"/>
+    <path d="M122 180 Q120 210 122 240"/>
+    <path d="M116 180 Q114 210 116 240"/>
+  </g>
+</svg>

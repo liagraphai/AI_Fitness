@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设计风格 · 训练后数据呈现 Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #0B0F14;
+    --bg-card:    #141A22;
+    --bg-elev:    #1C2530;
+    --fg-primary: #E8EEF5;
+    --fg-secondary:#8A95A4;
+    --fg-muted:   #4A5566;
+    --border:     #243140;
+    --divider:    #1A2330;
+    --z1:         #6BB6FF;
+    --z2:         #4ADE80;
+    --z3:         #FACC15;
+    --z4:         #FB923C;
+    --z5:         #EF4444;
+    --accent:     #00E5FF;
+    --accent-soft:#00E5FF20;
+    --warning:    #F59E0B;
+    --danger:     #EF4444;
+    --font-ui:    'Inter','-apple-system',sans-serif;
+    --font-data:  'JetBrains Mono','SF Mono',monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-ui);
+    background: var(--bg-primary);
+    color: var(--fg-primary);
+    line-height: 1.5;
+    padding: 32px 16px;
+  }
+  .page-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 4px;
+  }
+  .page-subtitle {
+    font-size: 13px;
+    color: var(--fg-secondary);
+    margin: 0 0 32px;
+  }
+  .container { max-width: 460px; margin: 0 auto; }
+  section { margin-bottom: 48px; }
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-secondary);
+    margin: 0 0 12px;
+  }
+
+  /* === 调性 BLOCK === */
+  .tone-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--fg-secondary);
+  }
+  .tone-card b { color: var(--fg-primary); font-weight: 600; }
+  .tone-card .accent { color: var(--accent); }
+
+  /* === Palette === */
+  .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .swatch { aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; justify-content: flex-end; padding: 8px; font: 600 10px var(--font-data); color: rgba(0,0,0,.6); }
+  .swatch[data-dark="1"] { color: rgba(255,255,255,.85); }
+  .swatch span { font-size: 9px; opacity: .7; display: block; font-weight: 500; }
+
+  /* === Type === */
+  .type-row { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--divider); }
+  .type-label { width: 88px; font: 500 10px var(--font-data); color: var(--fg-muted); text-transform: uppercase; letter-spacing: .05em; flex-shrink: 0; }
+  .type-sample { color: var(--fg-primary); }
+
+  /* === 五条纪律 === */
+  .rule-list { list-style: none; padding: 0; margin: 0; }
+  .rule-list li {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--fg-secondary);
+  }
+  .rule-list li b { color: var(--fg-primary); display: block; margin-bottom: 4px; font-size: 13px; }
+  .rule-list li .num { color: var(--accent); font: 600 11px var(--font-data); letter-spacing: .08em; }
+
+  /* === Card === */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 18px;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: 500 12px var(--font-data);
+    color: var(--fg-secondary);
+    margin-bottom: 16px;
+  }
+  .big-num {
+    font: 600 56px/1 var(--font-data);
+    letter-spacing: -0.02em;
+  }
+  .big-num small { font-size: 18px; color: var(--fg-secondary); margin-left: 4px; font-weight: 500; }
+  .stats-row { display: flex; gap: 16px; margin-top: 4px; font: 500 12px var(--font-data); color: var(--fg-secondary); }
+  .stats-row .peak { color: var(--z5); }
+
+  /* === Hero Chart === */
+  .chart-wrap {
+    margin: 20px 0 0;
+    background: var(--bg-elev);
+    border-radius: 10px;
+    padding: 12px 10px 10px;
+    position: relative;
+  }
+  .chart-grid {
+    position: relative;
+    height: 160px;
+    background:
+      linear-gradient(to top,
+        var(--z1) 0% 20%, var(--z2) 20% 40%, var(--z3) 40% 60%,
+        var(--z4) 60% 80%, var(--z5) 80% 100%);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .chart-grid::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(20,26,34,.78);
+  }
+  .chart-line {
+    position: absolute; inset: 0;
+    pointer-events: none;
+  }
+  .chart-line svg { width: 100%; height: 100%; display: block; }
+  .y-axis {
+    position: absolute; left: 6px; top: 4px; bottom: 4px;
+    display: flex; flex-direction: column-reverse; justify-content: space-between;
+    font: 500 9px var(--font-data); color: var(--fg-muted);
+    pointer-events: none;
+  }
+  .actions-strip {
+    margin-top: 6px;
+    display: flex;
+    height: 28px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .action-chip {
+    display: flex; align-items: center; justify-content: center;
+    font: 600 10px var(--font-ui);
+    color: rgba(255,255,255,.92);
+    border-right: 1px solid var(--bg-primary);
+    overflow: hidden; white-space: nowrap;
+  }
+  .action-chip:last-child { border-right: none; }
+
+  /* === 4 metric cards === */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .metric {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .metric-label {
+    font: 500 10px var(--font-data);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--fg-secondary);
+  }
+  .metric-value {
+    font: 600 22px var(--font-data);
+    color: var(--fg-primary);
+    margin-top: 4px;
+  }
+  .metric-value small { font-size: 13px; color: var(--fg-secondary); margin-left: 2px; font-weight: 500; }
+
+  .legend-row {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    font: 500 10px var(--font-data);
+    color: var(--fg-secondary);
+    margin-top: 10px;
+  }
+  .legend-row span { display: inline-flex; align-items: center; gap: 4px; }
+  .legend-row span::before { content:''; width: 10px; height: 4px; border-radius: 2px; background: currentColor; }
+
+  .note { font: 500 12px var(--font-ui); color: var(--fg-muted); padding: 0 4px; line-height: 1.6; margin-top: 12px; }
+  .note strong { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1 class="page-title">设计风格 · 训练后数据呈现 Demo</h1>
+  <p class="page-subtitle">这是项目的视觉风格定稿。所有色值、字号、间距、组件样式都直接作为后续开发的 baseline。
+    本页面无任何 mockup 占位，浏览器实际渲染所见即所得。</p>
+
+  <!-- === 调性 === -->
+  <section>
+    <p class="section-title">// 整体调性</p>
+    <div class="tone-card">
+      <b>风格定位：</b>科技极客风 + 仪表盘 / 实验室感<br>
+      <b>对标产品：</b>Polar Vantage、Whoop、Garmin Edge<br>
+      <b>Hero moment：</b><span class="accent">让阅读者第一秒感到"数据呈现真专业"</span><br>
+      <b>反对标：</b>Apple Fitness（环形 ring + 渐变 + emoji 的消费风）<br>
+      <b>一句话：</b>零售消费品的精致 + 专业体育训练员的严谨
+    </div>
+  </section>
+
+  <!-- === 五条纪律 === -->
+  <section>
+    <p class="section-title">// 五条设计纪律</p>
+    <ol class="rule-list">
+      <li><span class="num">01</span> <b>数字必 mono</b>所有数据、时间码、百分比一律用等宽字体。仪表盘灵魂在数字纵向对齐。</li>
+      <li><span class="num">02</span> <b>强度曲线"压"在 zone 背景上</b>曲线穿过色带（zone 作为背景层），而不是把 zone 当 Y 轴。Polar Vantage 的标准画法。</li>
+      <li><span class="num">03</span> <b>不放 emoji 装饰</b>顶多用单色 line icon。emoji 仅在 mock 文案中允许作为快捷视觉锚点，正式版替换为 line icon。</li>
+      <li><span class="num">04</span> <b>暗色为先</b>健身房暗光、训练后弱光更友好。浅色版后置可选。</li>
+      <li><span class="num">05</span> <b>卡片不投影</b>用边框 + 背景层级表达深度。box-shadow 严格禁用。</li>
+    </ol>
+  </section>
+
+  <!-- === COLOR PALETTE === -->
+  <section>
+    <p class="section-title">// 配色 · Color Palette</p>
+    <p class="section-title" style="margin-top:14px; font-size:10px; color:var(--fg-muted);">强度区间配色（业界标准 5 色阶）</p>
+    <div class="palette" style="margin-bottom: 14px;">
+      <div class="swatch" style="background:var(--z1)" data-dark="0">Z1<span>恢复 #6BB6FF</span></div>
+      <div class="swatch" style="background:var(--z2)" data-dark="0">Z2<span>有氧 #4ADE80</span></div>
+      <div class="swatch" style="background:var(--z3)" data-dark="0">Z3<span>耐力 #FACC15</span></div>
+      <div class="swatch" style="background:var(--z4)" data-dark="0">Z4<span>乳酸阈 #FB923C</span></div>
+      <div class="swatch" style="background:var(--z5)" data-dark="0">Z5<span>无氧 #EF4444</span></div>
+    </div>
+
+    <p class="section-title" style="font-size:10px; color:var(--fg-muted);">背景 / 文字 / 品牌</p>
+    <div class="palette">
+      <div class="swatch" style="background:var(--bg-primary); border:1px solid var(--border)" data-dark="1">BG<span>#0B0F14</span></div>
+      <div class="swatch" style="background:var(--bg-card); border:1px solid var(--border)" data-dark="1">CARD<span>#141A22</span></div>
+      <div class="swatch" style="background:var(--fg-primary)" data-dark="0">FG<span>#E8EEF5</span></div>
+      <div class="swatch" style="background:var(--fg-secondary)" data-dark="0">FG-2<span>#8A95A4</span></div>
+      <div class="swatch" style="background:var(--accent)" data-dark="0">CYAN<span>#00E5FF</span></div>
+    </div>
+  </section>
+
+  <!-- === TYPOGRAPHY === -->
+  <section>
+    <p class="section-title">// 字体 · Typography</p>
+    <div class="type-row">
+      <span class="type-label">UI · INTER</span>
+      <span class="type-sample" style="font:500 22px var(--font-ui)">总览 · 动作详情 · 身体</span>
+    </div>
+    <div class="type-row">
+      <span class="type-label">DATA · MONO</span>
+      <span class="type-sample" style="font:600 22px var(--font-data)">148 · 32:14 · 87 TRIMP</span>
+    </div>
+    <div class="type-row">
+      <span class="type-label">HERO #</span>
+      <span class="type-sample" style="font:600 56px/1 var(--font-data); letter-spacing:-.02em">148<small style="font-size:18px; color:var(--fg-secondary); margin-left:6px;">avg</small></span>
+    </div>
+  </section>
+
+  <!-- === HERO CARD === -->
+  <section>
+    <p class="section-title">// 屏 1 · 总览（实际渲染示例）</p>
+    <div class="card">
+      <div class="meta-row">
+        <span>2026-05-20 · 18:32</span>
+        <span>32:14</span>
+      </div>
+
+      <div class="big-num">148<small>avg</small></div>
+      <div class="stats-row">
+        <span>↗ peak <span class="peak">178</span></span>
+        <span>· 189 kcal</span>
+      </div>
+
+      <div class="chart-wrap">
+        <div class="chart-grid">
+          <div class="y-axis" style="left:8px;">
+            <span>100</span><span>120</span><span>140</span><span>160</span><span>180</span>
+          </div>
+
+          <div class="chart-line">
+            <svg viewBox="0 0 400 160" preserveAspectRatio="none" style="overflow: visible;">
+              <polyline
+                fill="none"
+                stroke="#E8EEF5"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                points="
+                  0,140 10,138 20,130 30,120 40,108
+                  50,100 60,95 70,90 80,85 90,75 100,55
+                  110,45 120,55 130,72 140,82 150,75
+                  160,60 170,40 180,28 190,38 200,55
+                  210,68 220,75 230,68 240,55 250,38
+                  260,25 270,30 280,42 290,55 300,72
+                  310,85 320,95 330,105 340,118 350,125
+                  360,130 370,135 380,138 390,140 400,142"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <div class="actions-strip">
+          <div class="action-chip" style="background:var(--z3); flex: 22;">Air Squat</div>
+          <div class="action-chip" style="background:var(--z5); flex: 18;">Pull-up</div>
+          <div class="action-chip" style="background:var(--z5); flex: 25;">Thruster</div>
+          <div class="action-chip" style="background:var(--z4); flex: 20;">Burpee</div>
+          <div class="action-chip" style="background:var(--z4); flex: 15;">Box Jump</div>
+        </div>
+
+        <div class="legend-row">
+          <span style="color:var(--z1)">Z1</span>
+          <span style="color:var(--z2)">Z2</span>
+          <span style="color:var(--z3)">Z3</span>
+          <span style="color:var(--z4)">Z4</span>
+          <span style="color:var(--z5)">Z5</span>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="metric-label">TRIMP</div>
+          <div class="metric-value">87</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Z2 时长</div>
+          <div class="metric-value">8:30</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">恢复</div>
+          <div class="metric-value">24<small>h</small></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">完成度</div>
+          <div class="metric-value">80<small>%</small></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="note">
+      <strong>↑</strong> 这是设计风格阶段的近似渲染 — 真实 demo 用 Chart.js 画曲线，会更平滑、有 tooltip 交互。
+      但你看到的 <strong>颜色对比、信息密度、间距、字体下笔</strong> 就是最终成品的 baseline，不再变动。
+    </p>
+  </section>
+
+</div>
+
+</body>
+</html>
