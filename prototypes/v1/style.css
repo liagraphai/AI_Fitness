@@ -214,8 +214,8 @@ body {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--r-chart);
-  padding: 12px 6px 8px;
-  margin-bottom: var(--sp-sm);
+  padding: 12px 6px 10px;
+  margin-bottom: var(--sp-md);
 }
 
 .chart-wrap {
@@ -235,7 +235,7 @@ body {
   border-radius: var(--r-chip);
   overflow: hidden;
   border: 1px solid var(--border);
-  margin-bottom: var(--sp-md);
+  margin-top: var(--sp-sm);
 }
 
 .action-chip {
@@ -329,6 +329,12 @@ body {
   color: var(--fg-secondary);
   margin-left: 2px;
   font-weight: 500;
+}
+
+.metric-hint {
+  font: 400 9px var(--font-ui);
+  color: var(--fg-muted);
+  margin-top: 4px;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -540,6 +546,21 @@ body {
   margin-top: 6px;
 }
 
+.body-hotspot {
+  position: absolute;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background var(--t-fast);
+}
+
+.body-hotspot:hover {
+  background: rgba(0, 229, 255, 0.15);
+}
+
+.body-hotspot:active {
+  background: rgba(0, 229, 255, 0.25);
+}
+
 /* --- Body Legend (5-tier) --- */
 .body-legend {
   display: flex;
@@ -590,8 +611,12 @@ body {
 
 .fatigue-row:last-child { border-bottom: none; }
 
-.fatigue-row.active {
-  background: rgba(0, 229, 255, 0.05);
+.fatigue-row.is-active {
+  background: rgba(0, 229, 255, 0.08);
+}
+
+.fatigue-row.is-active .fatigue-label {
+  color: var(--accent);
 }
 
 .fatigue-label {
@@ -679,8 +704,10 @@ body {
     height: 100vh;
     border-radius: 0;
     border: none;
+    box-shadow: none;
   }
   .dynamic-island { display: none; }
+  .home-indicator { display: none; }
 }
 
 @media (max-height: 880px) and (min-width: 421px) {

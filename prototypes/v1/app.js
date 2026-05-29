@@ -269,6 +269,16 @@ function bindMuscleGroupClicks() {
       }
     });
   });
+  // Bind body-map hotspot clicks (for PNG-based body maps)
+  document.querySelectorAll('.body-hotspot').forEach(el => {
+    el.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const group = this.dataset.fatigueGroup;
+      if (group) {
+        highlightFatigueGroup(group);
+      }
+    });
+  });
 }
 
 // --- Bind Fatigue Bar Click Events ---
@@ -288,8 +298,7 @@ function bindFatigueBarClicks() {
 function bindBodyScreenDismiss() {
   const bodyScreen = document.getElementById('screen-body');
   bodyScreen.addEventListener('click', function(e) {
-    // Only clear if clicking on the screen background (not on a row or SVG group)
-    if (!e.target.closest('.fatigue-row') && !e.target.closest('.muscle-group')) {
+    if (!e.target.closest('.fatigue-row') && !e.target.closest('.muscle-group') && !e.target.closest('.body-hotspot')) {
       clearFatigueHighlight();
     }
   });
