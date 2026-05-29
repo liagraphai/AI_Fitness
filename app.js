@@ -1,226 +1,181 @@
 /* ═══════════════════════════════════════════════════════
-   App Logic · Tab Navigation, Interactions, Animations
+   App Logic · Live Mode + Review Screens
    ═══════════════════════════════════════════════════════ */
 
 let mainChart = null;
 let activeTab = 'overview';
 let bodyTabAnimated = false;
-let activeFatigueGroup = null; // Currently highlighted fatigue group
+let activeFatigueGroup = null;
 
-// --- Tab Navigation ---
+// ═══════════════════════════════════════════════════════
+// Live Mode → Review Mode transition
+// ═══════════════════════════════════════════════════════
+
+function endTraining() {
+  document.getElementById('screen-live').classList.remove('active');
+  document.getElementById('screen-live').classList.add('hidden');
+  document.getElementById('review-mode').classList.remove('hidden');
+
+  setTimeout(() => {
+    mainChart = initMainChart('intensity-chart');
+  }, 300);
+}
+
+// ═══════════════════════════════════════════════════════
+// Tab Navigation
+// ═══════════════════════════════════════════════════════
+
 function switchTab(tabId) {
   if (activeTab === tabId) return;
   activeTab = tabId;
 
-  // Clear temporary states from previous tab
-  clearTemporaryStates();
-
-  // Update tab buttons
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabId);
   });
 
-  // Update screens with animation
-  document.querySelectorAll('.screen').forEach(screen => {
+  document.querySelectorAll('#review-mode .screen').forEach(screen => {
     const isTarget = screen.id === `screen-${tabId}`;
     screen.classList.toggle('active', isTarget);
-    if (isTarget) {
-      screen.scrollTop = 0;
-    }
+    if (isTarget) screen.scrollTop = 0;
   });
 
-  // Initialize chart on first overview visit
-  if (tabId === 'overview' && !mainChart) {
-    setTimeout(() => {
-      mainChart = initMainChart('intensity-chart');
-    }, 100);
-  }
-
-  // Initialize sparklines on first exercises visit
   if (tabId === 'exercises') {
     setTimeout(initSparklines, 150);
   }
 
-  // Trigger body tab animation
   if (tabId === 'body') {
     setTimeout(animateBodyTab, 150);
   }
 }
 
-// --- Clear temporary UI states ---
-function clearTemporaryStates() {
-  // Remove highlight pulses
-  document.querySelectorAll('.highlight-pulse').forEach(el => {
-    el.classList.remove('highlight-pulse');
-  });
-  // Remove expanded states
-  document.querySelectorAll('.expanded').forEach(el => {
-    el.classList.remove('expanded');
-  });
-  // Clear fatigue group highlight
-  clearFatigueHighlight();
+// ═══════════════════════════════════════════════════════
+// Screen 1: Action Strip
+// ═══════════════════════════════════════════════════════
+
+function buildActionStrip() {
+  const container = document.getElementById('action-strip');
+  if (!container) return;
+
+  container.innerHTML = EXERCISES.map((ex, i) => {
+    const zoneColors = { 3: 'var(--z3)', 4: 'var(--z4)', 5: 'var(--z5)' };
+    const bg = zoneColors[ex.peakZone] || 'var(--z2)';
+    let transition = '';
+    if (i < EXERCISES.length - 1 && ex.transitionAfter) {
+      transition = `<div class="action-transition" title="Transition ${ex.transitionAfter}"></div>`;
+    }
+    return `<div class="action-chip" style="flex: ${ex.durationSec}; background: ${bg}"
+                 onclick="navigateToExercise(${ex.id})" title="${ex.name}">
+              <span>${ex.name}</span>
+            </div>${transition}`;
+  }).join('');
 }
 
-// --- Action Strip Click → Navigate to Exercise ---
 function navigateToExercise(exerciseId) {
   switchTab('exercises');
-
   setTimeout(() => {
     const card = document.querySelector(`[data-exercise-id="${exerciseId}"]`);
     if (card) {
       const screen = document.getElementById('screen-exercises');
-      const cardTop = card.offsetTop - 60;
-      screen.scrollTo({ top: cardTop, behavior: 'smooth' });
-
-      setTimeout(() => {
-        card.classList.add('highlight-pulse');
-        setTimeout(() => card.classList.remove('highlight-pulse'), 1800);
-      }, 300);
+      screen.scrollTo({ top: card.offsetTop - 60, behavior: 'smooth' });
+      card.classList.add('highlight-pulse');
+      setTimeout(() => card.classList.remove('highlight-pulse'), 1800);
     }
   }, 350);
 }
 
-// --- Body Tab Animation ---
-function animateBodyTab() {
-  // Animate fatigue bars
-  const bars = document.querySelectorAll('.fatigue-bar-fill');
-  bars.forEach((bar, i) => {
-    bar.style.transition = `width 0.7s ease-out ${i * 0.1}s`;
-    bar.style.width = bar.dataset.width;
-  });
-
-  // Show body map images with fade-in
-  document.querySelectorAll('.body-map-item img').forEach(img => {
-    img.classList.add('visible');
-  });
-
-  if (!bodyTabAnimated) {
-    bodyTabAnimated = true;
-  }
-}
-
 // ═══════════════════════════════════════════════════════
-// Fatigue Group Interaction (SVG ↔ Bar bidirectional)
+// Screen 2: Exercise Cards
 // ═══════════════════════════════════════════════════════
 
-function highlightFatigueGroup(groupId) {
-  // If tapping the same group, toggle off
-  if (activeFatigueGroup === groupId) {
-    clearFatigueHighlight();
-    return;
-  }
-
-  activeFatigueGroup = groupId;
-
-  // --- Highlight fatigue bar row ---
-  document.querySelectorAll('.fatigue-row').forEach(row => {
-    if (row.dataset.fatigueGroup === groupId) {
-      row.classList.add('is-active');
-    } else {
-      row.classList.remove('is-active');
-    }
-  });
-
-  // --- Highlight SVG muscle groups ---
-  document.querySelectorAll('.muscle-group').forEach(g => {
-    if (g.dataset.fatigueGroup === groupId) {
-      g.classList.add('is-active');
-      g.classList.remove('is-dimmed');
-    } else {
-      g.classList.remove('is-active');
-      g.classList.add('is-dimmed');
-    }
-  });
-}
-
-function clearFatigueHighlight() {
-  activeFatigueGroup = null;
-
-  document.querySelectorAll('.fatigue-row.is-active').forEach(row => {
-    row.classList.remove('is-active');
-  });
-
-  document.querySelectorAll('.muscle-group').forEach(g => {
-    g.classList.remove('is-active');
-    g.classList.remove('is-dimmed');
-  });
-}
-
-// --- Page Load Animation ---
-function initPageAnimations() {
-  const device = document.querySelector('.device-frame');
-  if (device) {
-    device.classList.add('loaded');
-  }
-
-  // Initialize chart after device frame appears
-  setTimeout(() => {
-    mainChart = initMainChart('intensity-chart');
-  }, 500);
-}
-
-// --- Build Dynamic Content ---
 function buildExerciseCards() {
   const container = document.getElementById('exercise-list');
   if (!container) return;
 
-  container.innerHTML = EXERCISES.map(ex => `
-    <div class="exercise-card ${ex.alert ? 'alert-card' : ''}"
+  container.innerHTML = EXERCISES.map(ex => {
+    const isExpanded = ex.alert;
+    return `
+    <div class="exercise-card ${ex.alert ? 'alert-card' : ''} ${isExpanded ? 'expanded' : ''}"
          data-exercise-id="${ex.id}">
-      <div class="exercise-header">
+      <div class="exercise-header" onclick="toggleExerciseCard(this.parentElement)">
         <div class="exercise-num">${String(ex.id).padStart(2, '0')}</div>
         <div class="exercise-info">
           <div class="exercise-name">${ex.name}</div>
-          <div class="exercise-meta">${ex.sets} \u00d7 ${ex.reps} \u00b7 ${ex.duration}</div>
+          <div class="exercise-meta">${ex.sets} × ${ex.reps} · ${ex.duration}</div>
         </div>
         <div class="exercise-stats">
           <span class="zone-badge zone-${ex.peakZone}">Z${ex.peakZone}</span>
           <span class="completion-badge ${ex.completion < 100 ? 'incomplete' : ''}">${ex.completion}%</span>
         </div>
       </div>
+      <div class="exercise-metrics">
+        <span class="pace-drift ${ex.paceDriftStatus}">Drift ${ex.paceDrift}</span>
+        ${ex.transitionAfter ? `<span class="transition-tag ${ex.transitionStatus}">T ${ex.transitionAfter}</span>` : ''}
+      </div>
       <div class="exercise-curve">
         <canvas id="sparkline-${ex.id}" width="280" height="32"></canvas>
       </div>
-      ${ex.alert ? `
-        <div class="exercise-alert">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
-            <line x1="12" y1="9" x2="12" y2="13"/>
-            <line x1="12" y1="17" x2="12.01" y2="17"/>
-          </svg>
-          <span>${ex.alertText}</span>
-        </div>
-      ` : ''}
-    </div>
-  `).join('');
-}
-
-function buildFatigueBars() {
-  const container = document.getElementById('fatigue-bars');
-  if (!container) return;
-
-  // Map from MUSCLE_GROUPS data-id to fatigue-group identifier
-  const groupMap = {
-    legs: 'posterior-chain',
-    chest: 'anterior-push',
-    core: 'core',
-    back: 'posterior-pull'
-  };
-
-  container.innerHTML = MUSCLE_GROUPS.map(mg => {
-    const fatigueGroup = groupMap[mg.id] || mg.id;
-    return `
-    <div class="fatigue-row" data-muscle="${mg.id}" data-fatigue-group="${fatigueGroup}">
-      <div class="fatigue-label">${mg.label}</div>
-      <div class="fatigue-bar-track">
-        <div class="fatigue-bar-fill fatigue-${mg.status}"
-             data-width="${mg.fatigue}%"
-             style="width: 0%"></div>
-      </div>
-      <div class="fatigue-value">${mg.fatigue}%</div>
-      ${mg.fatigue < 30 ? '<div class="fatigue-badge">\u63A8\u8350</div>' : ''}
+      ${isExpanded ? buildExpandedSection(ex) : ''}
     </div>`;
   }).join('');
+}
+
+function buildExpandedSection(ex) {
+  if (!ex.roundSplits) return '';
+  return `
+    <div class="exercise-expanded">
+      <div class="expanded-section">
+        <div class="expanded-label">Round Split</div>
+        <div class="round-splits">
+          ${ex.roundSplits.map((s, i) => `<div class="split-row"><span>R${i+1}</span><span>${s}</span></div>`).join('')}
+          <div class="split-drift">衰减 ${ex.paceDrift}</div>
+        </div>
+      </div>
+      ${ex.problemAnalysis ? `
+      <div class="expanded-section">
+        <div class="expanded-label">问题定位</div>
+        <div class="expanded-text">${ex.problemAnalysis}</div>
+      </div>` : ''}
+      ${ex.nextStrategy ? `
+      <div class="expanded-section">
+        <div class="expanded-label">下次策略</div>
+        <div class="expanded-text strategy">${ex.nextStrategy}</div>
+      </div>` : ''}
+    </div>`;
+}
+
+function toggleExerciseCard(card) {
+  const ex = EXERCISES.find(e => e.id === parseInt(card.dataset.exerciseId));
+  if (!ex) return;
+
+  if (card.querySelector('.exercise-expanded')) {
+    card.querySelector('.exercise-expanded').remove();
+    card.classList.remove('expanded');
+  } else {
+    card.classList.add('expanded');
+    const section = buildExpandedSection(ex);
+    if (section) card.insertAdjacentHTML('beforeend', section);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// Screen 3: System Load Bars + Suggestions
+// ═══════════════════════════════════════════════════════
+
+function buildSystemLoadBars() {
+  const container = document.getElementById('system-load-bars');
+  if (!container) return;
+
+  container.innerHTML = SYSTEM_LOADS.map(sl => `
+    <div class="fatigue-row" data-fatigue-group="${sl.group}">
+      <div class="fatigue-label">${sl.label}</div>
+      <div class="fatigue-bar-track">
+        <div class="fatigue-bar-fill fatigue-${sl.status}"
+             data-width="${sl.fatigue}%"
+             style="width: 0%"></div>
+      </div>
+      <div class="fatigue-value">${sl.fatigue}%</div>
+      ${sl.fatigue < 30 ? '<div class="fatigue-badge">推荐</div>' : ''}
+    </div>`).join('');
 }
 
 function buildSuggestions() {
@@ -234,94 +189,97 @@ function buildSuggestions() {
   };
 
   container.innerHTML = SUGGESTIONS.map(s => `
-    <div class="suggestion-item">
+    <div class="suggestion-item" onclick="toggleEvidence(this)">
       <div class="suggestion-icon">${icons[s.icon]}</div>
-      <div class="suggestion-text">${s.text}</div>
+      <div class="suggestion-content">
+        <div class="suggestion-text">${s.text}</div>
+        <div class="suggestion-evidence hidden">
+          <div class="evidence-label">依据：</div>
+          ${s.evidence.map(e => `<div class="evidence-item">· ${e}</div>`).join('')}
+        </div>
+      </div>
     </div>
   `).join('');
 }
 
-// --- Build Action Strip (Screen 1) ---
-function buildActionStrip() {
-  const container = document.getElementById('action-strip');
-  if (!container) return;
-
-  container.innerHTML = EXERCISES.map(ex => {
-    const zoneColors = { 3: 'var(--z3)', 4: 'var(--z4)', 5: 'var(--z5)' };
-    const bg = zoneColors[ex.peakZone] || 'var(--z2)';
-    return `<div class="action-chip"
-                 style="flex: ${ex.durationSec}; background: ${bg}"
-                 onclick="navigateToExercise(${ex.id})"
-                 title="${ex.name}">
-              <span>${ex.name}</span>
-            </div>`;
-  }).join('');
+function toggleEvidence(item) {
+  const evidence = item.querySelector('.suggestion-evidence');
+  if (evidence) evidence.classList.toggle('hidden');
 }
 
-// --- Bind SVG Muscle Group Click Events ---
-function bindMuscleGroupClicks() {
-  document.querySelectorAll('.muscle-group').forEach(g => {
-    g.addEventListener('click', function(e) {
-      e.stopPropagation();
-      const group = this.dataset.fatigueGroup;
-      if (group) {
-        highlightFatigueGroup(group);
-      }
-    });
+// ═══════════════════════════════════════════════════════
+// Body Tab Animation + Fatigue Interaction
+// ═══════════════════════════════════════════════════════
+
+function animateBodyTab() {
+  document.querySelectorAll('.body-map-item img').forEach(img => {
+    img.classList.add('visible');
   });
-  // Bind body-map hotspot clicks (for PNG-based body maps)
-  document.querySelectorAll('.body-hotspot').forEach(el => {
-    el.addEventListener('click', function(e) {
-      e.stopPropagation();
-      const group = this.dataset.fatigueGroup;
-      if (group) {
-        highlightFatigueGroup(group);
-      }
-    });
+
+  const bars = document.querySelectorAll('.fatigue-bar-fill');
+  bars.forEach((bar, i) => {
+    bar.style.transition = `width 0.7s ease-out ${i * 0.1}s`;
+    bar.style.width = bar.dataset.width;
+  });
+
+  bodyTabAnimated = true;
+}
+
+function highlightFatigueGroup(groupId) {
+  if (activeFatigueGroup === groupId) {
+    clearFatigueHighlight();
+    return;
+  }
+  activeFatigueGroup = groupId;
+  document.querySelectorAll('.fatigue-row').forEach(row => {
+    row.classList.toggle('is-active', row.dataset.fatigueGroup === groupId);
   });
 }
 
-// --- Bind Fatigue Bar Click Events ---
-function bindFatigueBarClicks() {
-  document.getElementById('fatigue-bars').addEventListener('click', function(e) {
-    const row = e.target.closest('.fatigue-row');
-    if (row) {
-      const group = row.dataset.fatigueGroup;
-      if (group) {
-        highlightFatigueGroup(group);
-      }
-    }
+function clearFatigueHighlight() {
+  activeFatigueGroup = null;
+  document.querySelectorAll('.fatigue-row.is-active').forEach(row => {
+    row.classList.remove('is-active');
   });
 }
 
-// --- Click outside to clear ---
-function bindBodyScreenDismiss() {
-  const bodyScreen = document.getElementById('screen-body');
-  bodyScreen.addEventListener('click', function(e) {
-    if (!e.target.closest('.fatigue-row') && !e.target.closest('.muscle-group') && !e.target.closest('.body-hotspot')) {
-      clearFatigueHighlight();
-    }
-  });
-}
+// ═══════════════════════════════════════════════════════
+// Initialize
+// ═══════════════════════════════════════════════════════
 
-// --- Initialize ---
 document.addEventListener('DOMContentLoaded', function() {
-  // Build dynamic content
   buildExerciseCards();
-  buildFatigueBars();
+  buildSystemLoadBars();
   buildSuggestions();
   buildActionStrip();
 
-  // Bind tab events
+  document.getElementById('btn-end-training').addEventListener('click', endTraining);
+
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
 
-  // Bind fatigue interaction (SVG ↔ bars)
-  bindMuscleGroupClicks();
-  bindFatigueBarClicks();
-  bindBodyScreenDismiss();
+  document.querySelectorAll('.body-hotspot').forEach(el => {
+    el.addEventListener('click', function(e) {
+      e.stopPropagation();
+      highlightFatigueGroup(this.dataset.fatigueGroup);
+    });
+  });
 
-  // Page load animation
-  setTimeout(initPageAnimations, 200);
+  const loadBars = document.getElementById('system-load-bars');
+  if (loadBars) {
+    loadBars.addEventListener('click', function(e) {
+      const row = e.target.closest('.fatigue-row');
+      if (row) highlightFatigueGroup(row.dataset.fatigueGroup);
+    });
+  }
+
+  const bodyScreen = document.getElementById('screen-body');
+  if (bodyScreen) {
+    bodyScreen.addEventListener('click', function(e) {
+      if (!e.target.closest('.fatigue-row') && !e.target.closest('.body-hotspot')) {
+        clearFatigueHighlight();
+      }
+    });
+  }
 });

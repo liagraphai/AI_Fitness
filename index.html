@@ -2,8 +2,8 @@
 <html lang="zh-Hans">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Training Post-Session · Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Training Session · Demo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -17,34 +17,73 @@
 </head>
 <body>
 
-<div class="device-frame">
+<div class="app-root">
 
-  <!-- App Container -->
-  <div class="app-container">
+  <!-- ═══════════════ Live Mode (Training In-Progress) ═══════════════ -->
+  <section id="screen-live" class="screen-live active">
+    <div class="live-header">
+      <div class="live-wod">WOD · 4 Rounds For Time</div>
+      <div class="live-timecap">Time Cap 35:00</div>
+    </div>
 
+    <div class="live-hero">
+      <div class="live-round">Round <span id="live-round-current">3</span> / <span id="live-round-total">4</span></div>
+      <div class="live-exercise" id="live-exercise-name">Thruster</div>
+      <div class="live-reps"><span id="live-reps-current">8</span> / <span id="live-reps-total">12</span> reps</div>
+    </div>
 
-    <!-- Screens Container (stacked for smooth transitions) -->
+    <div class="live-pace">
+      <div class="live-pace-value" id="live-pace-diff">Target Pace +12s</div>
+      <div class="live-hr">HR <span id="live-hr-value">176</span> · <span class="zone-tag z5">Z5</span> <span class="live-zone-label">红线区</span></div>
+    </div>
+
+    <div class="live-voice" id="live-voice">
+      <div class="live-voice-icon">🔊</div>
+      <div class="live-voice-text">"你比目标慢 12 秒，下一轮不要冲。"</div>
+    </div>
+
+    <div class="live-actions">
+      <button class="live-btn" id="btn-complete-set">完成一组</button>
+      <button class="live-btn secondary" id="btn-rest">拆组短休</button>
+      <button class="live-btn" id="btn-next-exercise">下一动作</button>
+    </div>
+
+    <button class="live-end-btn" id="btn-end-training">结束训练</button>
+  </section>
+
+  <!-- ═══════════════ Review Mode Container ═══════════════ -->
+  <div id="review-mode" class="review-mode hidden">
     <div class="screens-container">
 
-      <!-- ═══════════════ Screen 1: Overview ═══════════════ -->
+      <!-- ═══════════════ Screen 1: Overview (Crash Map) ═══════════════ -->
       <section id="screen-overview" class="screen active">
 
-        <!-- Meta Row -->
+        <!-- WOD Context -->
         <div class="overview-meta">
-          <span>2026.05.20 · Tue 18:32</span>
-          <span>Hyrox Simulation · 32:14</span>
+          <span>WOD · 4 Rounds For Time</span>
+          <span>2026.05.20 · 18:32</span>
         </div>
 
-        <!-- Hero Number -->
+        <!-- Hero: Completion Time -->
         <div class="hero-section">
-          <div class="hero-number">148<small>avg</small></div>
+          <div class="hero-number">32:14</div>
+          <div class="hero-sub">
+            <span>Time Cap 35:00</span>
+            <span class="hero-improvement">比上次快 1:18</span>
+          </div>
           <div class="hero-stats">
-            <span>Peak <span class="peak-value">178</span></span>
-            <span>· 189 kcal</span>
+            <span>Avg HR <strong>148</strong></span>
+            <span>· Peak <span class="peak-value">178</span></span>
           </div>
         </div>
 
-        <!-- Intensity Chart + Action Strip (same frame per spec) -->
+        <!-- One-line Diagnosis -->
+        <div class="diagnosis-card">
+          <div class="diagnosis-main">最大瓶颈：Thruster 后半程掉速</div>
+          <div class="diagnosis-detail">Z5 红线累计 11:40，占比 36%</div>
+        </div>
+
+        <!-- Intensity Chart + Events + Action Strip -->
         <div class="chart-container">
           <div class="chart-wrap">
             <canvas id="intensity-chart"></canvas>
@@ -61,27 +100,27 @@
           <span class="z5">Z5</span>
         </div>
 
-        <!-- Metrics Grid -->
+        <!-- Metrics Grid (new spec: Z5 time, Pace Drift, Transition, Recovery Risk) -->
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-label">TRIMP</div>
-            <div class="metric-value">87</div>
-            <div class="metric-hint">综合训练负荷</div>
+            <div class="metric-label">Z5 红线时长</div>
+            <div class="metric-value danger">11:40</div>
+            <div class="metric-hint">占比 36%</div>
           </div>
           <div class="metric-card">
-            <div class="metric-label">Z2 时长</div>
-            <div class="metric-value">8:30</div>
-            <div class="metric-hint">有氧基础区时长</div>
+            <div class="metric-label">Pace Drift</div>
+            <div class="metric-value warning">+28%</div>
+            <div class="metric-hint">配速衰减</div>
           </div>
           <div class="metric-card">
-            <div class="metric-label">恢复预估</div>
-            <div class="metric-value">24<small>h</small></div>
-            <div class="metric-hint">建议休息时间</div>
+            <div class="metric-label">Transition Loss</div>
+            <div class="metric-value">00:54</div>
+            <div class="metric-hint">转换损失</div>
           </div>
           <div class="metric-card">
-            <div class="metric-label">完成度</div>
-            <div class="metric-value">80<small>%</small></div>
-            <div class="metric-hint">动作完成比例</div>
+            <div class="metric-label">恢复风险</div>
+            <div class="metric-value warning">中高</div>
+            <div class="metric-hint">建议降载</div>
           </div>
         </div>
 
@@ -89,60 +128,54 @@
 
       <!-- ═══════════════ Screen 2: Exercises ═══════════════ -->
       <section id="screen-exercises" class="screen">
-        <div class="screen-title">动作详情</div>
+        <div class="screen-title">动作拆解</div>
         <div id="exercise-list"></div>
       </section>
 
       <!-- ═══════════════ Screen 3: Body ═══════════════ -->
       <section id="screen-body" class="screen">
 
-        <!-- Score -->
+        <!-- Pacing Score -->
         <div class="score-section">
-          <div class="score-number">82 <span>/ 100</span></div>
-          <div class="score-label">综合表现得分</div>
-          <div class="score-tag">⚡ 高强度功能性</div>
+          <div class="score-label-top">Pacing Score</div>
+          <div class="score-number">82</div>
+          <div class="score-desc">配速执行评分 · 恢复风险：<span class="risk-tag">中高</span></div>
         </div>
 
         <!-- Body Map -->
         <div class="body-map-section">
           <div class="body-map-container">
             <div class="body-map-item">
-              <img src="assets/body_front.png" alt="Front body muscle map">
-              <!-- Clickable hotspots for fatigue group interaction -->
+              <img src="assets/body_front.png" alt="正面肌群">
               <div class="body-hotspot" data-fatigue-group="anterior-push" style="top:12%;left:15%;width:70%;height:18%"></div>
               <div class="body-hotspot" data-fatigue-group="core" style="top:30%;left:25%;width:50%;height:15%"></div>
               <div class="body-hotspot" data-fatigue-group="posterior-chain" style="top:45%;left:10%;width:80%;height:45%"></div>
-              <div class="body-hotspot" data-fatigue-group="posterior-pull" style="top:14%;left:0%;width:20%;height:30%"></div>
-              <div class="body-hotspot" data-fatigue-group="posterior-pull" style="top:14%;right:0%;left:auto;width:20%;height:30%"></div>
               <div class="body-map-label">正面</div>
             </div>
             <div class="body-map-item">
-              <img src="assets/body_back.png" alt="Back body muscle map">
+              <img src="assets/body_back.png" alt="背面肌群">
               <div class="body-hotspot" data-fatigue-group="posterior-pull" style="top:12%;left:15%;width:70%;height:22%"></div>
               <div class="body-hotspot" data-fatigue-group="core" style="top:34%;left:30%;width:40%;height:12%"></div>
               <div class="body-hotspot" data-fatigue-group="posterior-chain" style="top:46%;left:10%;width:80%;height:44%"></div>
-              <div class="body-hotspot" data-fatigue-group="anterior-push" style="top:14%;left:0%;width:20%;height:28%"></div>
-              <div class="body-hotspot" data-fatigue-group="anterior-push" style="top:14%;right:0%;left:auto;width:20%;height:28%"></div>
               <div class="body-map-label">背面</div>
             </div>
           </div>
-          <!-- 5-tier color legend -->
           <div class="body-legend">
             <span class="legend-chip"><i style="background: var(--z5)"></i>主刺激</span>
-            <span class="legend-chip"><i style="background: var(--z4)"></i>次</span>
+            <span class="legend-chip"><i style="background: var(--z4)"></i>次刺激</span>
             <span class="legend-chip"><i style="background: var(--z3)"></i>参与</span>
             <span class="legend-chip"><i style="background: var(--fatigue-rest)"></i>恢复中</span>
-            <span class="legend-chip"><i style="background: var(--fatigue-none)"></i>未练</span>
+            <span class="legend-chip"><i style="background: var(--fatigue-none)"></i>未训练</span>
           </div>
         </div>
 
-        <!-- Fatigue Bars -->
+        <!-- System Load Bars (6 groups) -->
         <div class="fatigue-section">
-          <div class="section-label">肌群疲劳</div>
-          <div id="fatigue-bars"></div>
+          <div class="section-label">身体系统负荷</div>
+          <div id="system-load-bars"></div>
         </div>
 
-        <!-- Suggestions -->
+        <!-- Suggestions with evidence -->
         <div class="suggestions-section">
           <div class="section-label">下次训练建议</div>
           <div id="suggestions-list"></div>
@@ -159,9 +192,9 @@
       <button class="tab-btn" data-tab="body">身体</button>
     </nav>
 
-  </div><!-- /app-container -->
+  </div><!-- /review-mode -->
 
-</div><!-- /device-frame -->
+</div><!-- /app-root -->
 
 <!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>

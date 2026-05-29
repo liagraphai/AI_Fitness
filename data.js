@@ -1,26 +1,44 @@
 /* ═══════════════════════════════════════════════════════
    Mock Data · Training Session
-   Hyrox Simulation · 2026-05-20
+   4 Rounds For Time · 2026-05-20
+   Based on 页面功能设计.txt spec
    ═══════════════════════════════════════════════════════ */
 
 const SESSION = {
   date: '2026.05.20',
   day: 'Tue',
   time: '18:32',
-  type: 'Hyrox 模拟',
+  wod: '4 Rounds For Time',
+  timeCap: '35:00',
   duration: '32:14',
   durationSec: 1934,
-  avgIntensity: 148,
-  peakIntensity: 178,
+  prevDuration: '33:32',
+  improvement: '比上次快 1:18',
+  avgHR: 148,
+  peakHR: 178,
   calories: 189,
-  trimp: 87,
-  z2Time: '8:30',
-  recovery: '24h',
-  completion: 80,
-  score: 82,
-  scoreMax: 100,
-  scoreLabel: '综合表现得分'
+  // New spec metrics
+  z5Time: '11:40',
+  z5Percent: 36,
+  paceDrift: '+28%',
+  transitionLoss: '00:54',
+  recoveryRisk: '中高',
+  // Diagnosis
+  diagnosis: '最大瓶颈：Thruster 后半程掉速',
+  diagnosisDetail: 'Z5 红线累计 11:40，占比 36%',
+  // Pacing Score (Screen 3)
+  pacingScore: 82,
+  pacingLabel: 'Pacing Score',
+  pacingDesc: '配速执行评分'
 };
+
+// Event annotations for the intensity curve
+const EVENTS = [
+  { time: 400, label: '首次进入 Z5', type: 'warning' },
+  { time: 920, label: 'Thruster 开始掉速', type: 'danger' },
+  { time: 1490, label: '恢复失败', type: 'danger' },
+  { time: 1870, label: '最后一组 11/12', type: 'alert' }
+];
 
 const EXERCISES = [
   {
@@ -32,9 +50,13 @@ const EXERCISES = [
     durationSec: 312,
     peakZone: 3,
     completion: 100,
+    paceDrift: '+8%',
+    paceDriftStatus: 'normal',
+    transitionAfter: '0:12',
+    transitionStatus: 'normal',
     alert: false,
     alertText: '',
-    // Gradual warmup ramp
+    roundSplits: ['1:14', '1:16', '1:18', '1:24'],
     curve: [105, 110, 116, 122, 128, 133, 137, 140, 138, 134, 128]
   },
   {
@@ -46,9 +68,13 @@ const EXERCISES = [
     durationSec: 288,
     peakZone: 5,
     completion: 100,
+    paceDrift: '+12%',
+    paceDriftStatus: 'normal',
+    transitionAfter: '0:18',
+    transitionStatus: 'warning',
     alert: false,
     alertText: '',
-    // Quick spike to Z5
+    roundSplits: ['1:05', '1:08', '1:14', '1:21'],
     curve: [132, 140, 152, 160, 168, 174, 172, 166, 158, 148, 140]
   },
   {
@@ -60,9 +86,15 @@ const EXERCISES = [
     durationSec: 425,
     peakZone: 5,
     completion: 92,
+    paceDrift: '+44%',
+    paceDriftStatus: 'danger',
+    transitionAfter: '0:14',
+    transitionStatus: 'normal',
     alert: true,
-    alertText: '最后一组完成 11 / 12 · 峰值进入 Z5 · 存在动作变形风险',
-    // Sustained high plateau with peak
+    alertText: '最后一组 11 / 12，后半程配速衰减 28%',
+    problemAnalysis: '最后一组完成 11 / 12，后半程配速衰减 28%，疑似进入技术崩盘区。',
+    nextStrategy: '建议拆成 6 + 6，组间短休 8–12 秒；不建议硬顶 12 连，优先保证动作质量。',
+    roundSplits: ['1:28', '1:39', '1:51', '2:07'],
     curve: [140, 150, 160, 167, 172, 176, 178, 176, 173, 168, 162]
   },
   {
@@ -74,9 +106,13 @@ const EXERCISES = [
     durationSec: 500,
     peakZone: 5,
     completion: 100,
+    paceDrift: '+18%',
+    paceDriftStatus: 'warning',
+    transitionAfter: '0:10',
+    transitionStatus: 'normal',
     alert: false,
     alertText: '',
-    // High sustained output
+    roundSplits: ['1:55', '2:02', '2:08', '2:15'],
     curve: [146, 154, 161, 166, 170, 174, 172, 169, 164, 157, 150]
   },
   {
@@ -88,47 +124,81 @@ const EXERCISES = [
     durationSec: 409,
     peakZone: 4,
     completion: 100,
+    paceDrift: '+14%',
+    paceDriftStatus: 'normal',
+    transitionAfter: null,
+    transitionStatus: null,
     alert: false,
     alertText: '',
-    // Moderate with gradual decrease (fatigue tail-off)
+    roundSplits: ['1:32', '1:38', '1:44', '1:55'],
     curve: [142, 149, 155, 160, 162, 164, 161, 157, 151, 144, 138]
   }
 ];
 
-const MUSCLE_GROUPS = [
-  { id: 'legs', label: '腿 / 臀链', fatigue: 88, status: 'high' },
-  { id: 'chest', label: '胸 / 前三角', fatigue: 82, status: 'high' },
-  { id: 'core', label: '核心', fatigue: 62, status: 'mid' },
-  { id: 'back', label: '背 / 拉链', fatigue: 28, status: 'low' }
+// Upgraded to 6 body systems per spec
+const SYSTEM_LOADS = [
+  { id: 'legs', label: '腿 / 臀链', fatigue: 88, status: 'high', group: 'posterior-chain' },
+  { id: 'shoulder-push', label: '肩推系统', fatigue: 82, status: 'high', group: 'anterior-push' },
+  { id: 'cardio', label: '心肺红线', fatigue: 76, status: 'high', group: 'cardio' },
+  { id: 'core', label: '核心稳定', fatigue: 62, status: 'mid', group: 'core' },
+  { id: 'grip', label: '握力', fatigue: 34, status: 'low', group: 'grip' },
+  { id: 'back', label: '背 / 拉链', fatigue: 28, status: 'low', group: 'posterior-pull' }
 ];
 
+// Upgraded suggestions with evidence chains
 const SUGGESTIONS = [
   {
     icon: 'shield',
-    text: '腿 / 臀链刺激已达 88%，24h 内不建议继续安排高强度下肢训练。'
+    text: '24h 内不建议继续安排高强度腿推类训练。',
+    evidence: [
+      '腿 / 臀链负荷 88%',
+      'Thruster 最后一组 11 / 12',
+      'Z5 红线累计 11:40',
+      '后半程配速衰减 28%'
+    ]
   },
   {
     icon: 'target',
-    text: '背 / 拉链当前疲劳值 28%，明日可优先安排拉链训练或 Z2 有氧。'
+    text: '明日可优先安排背 / 拉链技术容量或 Z2 有氧。',
+    evidence: [
+      '背 / 拉链当前负荷 28%',
+      '心肺红线偏高，不建议继续做高乳酸 WOD',
+      '腿 / 臀链恢复压力较高'
+    ]
   },
   {
     icon: 'alert',
-    text: 'Thruster 最后一组完成 11 / 12，下次建议降低负重或减少每组 reps，优先保证动作质量。'
-  },
-  {
-    icon: 'shield',
-    text: '本次 Z4–Z5 区间占比较高，下一次训练可降低冲刺密度，安排技术或低强度容量训练。'
+    text: 'Thruster 下次建议降低负荷或提前拆组。',
+    evidence: [
+      '最后一组完成 11 / 12',
+      '后半程配速衰减 28%',
+      '疑似进入技术崩盘区'
+    ]
   }
 ];
 
-// Generate deterministic intensity curve (seeded, no randomness)
+// Live Mode data
+const LIVE_MODE = {
+  currentRound: 3,
+  totalRounds: 4,
+  currentExercise: 'Thruster',
+  currentReps: 8,
+  totalReps: 12,
+  targetPaceDiff: '+12s',
+  paceStatus: 'behind',
+  currentHR: 176,
+  currentZone: 5,
+  zoneLabel: '红线区',
+  voicePrompt: '你比目标慢 12 秒，下一轮不要冲。'
+};
+
+// Generate deterministic intensity curve
 function generateIntensityCurve() {
   const points = [];
   const totalSeconds = 1934;
   const interval = 20;
   const numPoints = Math.floor(totalSeconds / interval);
 
-  // Exercise boundaries
   const boundaries = [
     { start: 0, end: 312, name: 'Air Squat', baseRange: [105, 142] },
     { start: 312, end: 600, name: 'Pull-up', baseRange: [135, 175] },
@@ -137,7 +207,6 @@ function generateIntensityCurve() {
     { start: 1525, end: 1934, name: 'Box Jump', baseRange: [132, 165] }
   ];
 
-  // Simple deterministic pseudo-variation based on index
   function variation(i) {
     return Math.sin(i * 0.7) * 0.06 + Math.sin(i * 1.3) * 0.04;
   }
@@ -152,21 +221,16 @@ function generateIntensityCurve() {
     let intensity;
 
     if (exercise.name === 'Air Squat') {
-      // Smooth ramp-up from low
       intensity = low + range * Math.min(progress * 1.1, 0.95) * (0.9 + variation(i));
     } else if (exercise.name === 'Pull-up') {
-      // Fast rise, plateau, slight dip
       const shape = progress < 0.3 ? progress / 0.3 : (1 - (progress - 0.3) * 0.15);
       intensity = low + range * shape * (0.95 + variation(i));
     } else if (exercise.name === 'Thruster') {
-      // Sustained high with peak at 60-80%
       const peak = progress > 0.5 && progress < 0.8 ? 1.0 : 0.88;
       intensity = low + range * peak * (0.95 + variation(i));
     } else if (exercise.name === 'Burpee') {
-      // High plateau with slight undulation
       intensity = low + range * 0.88 * (0.95 + variation(i));
     } else {
-      // Gradual decline (accumulating fatigue)
       intensity = low + range * (0.9 - progress * 0.35) * (0.95 + variation(i));
     }
 
@@ -182,7 +246,6 @@ function generateIntensityCurve() {
 
 const INTENSITY_CURVE = generateIntensityCurve();
 
-// Zone thresholds (based on intensity scale 90-185)
 const ZONES = {
   z1: { min: 90, max: 108, label: 'Z1', color: '#6BB6FF' },
   z2: { min: 108, max: 126, label: 'Z2', color: '#4ADE80' },
