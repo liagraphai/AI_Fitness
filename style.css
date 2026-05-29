@@ -8,30 +8,28 @@
 
 body {
   font-family: var(--font-ui);
-  background: #080C12;
+  background: var(--bg-primary);
   color: var(--fg-primary);
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
   min-height: 100vh;
-  padding: 20px;
+  margin: 0;
+  padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* --- iPhone Device Frame --- */
+/* --- Device Frame --- */
 .device-frame {
-  width: 393px;
-  height: 852px;
+  width: 100%;
+  max-width: 420px;
+  height: 100vh;
   background: var(--bg-primary);
-  border-radius: 54px;
-  border: 3px solid #1E2530;
+  border-radius: 0;
+  border: none;
   position: relative;
   overflow: hidden;
-  box-shadow:
-    0 0 0 1px rgba(255,255,255,0.04),
-    0 30px 80px rgba(0,0,0,0.6),
-    0 12px 40px rgba(0,0,0,0.4);
   opacity: 0;
   transform: translateY(10px);
   transition: opacity 0.6s ease, transform 0.6s ease;
@@ -92,20 +90,20 @@ body {
 
 /* --- App Container --- */
 .app-container {
-  height: calc(852px - 54px - 28px);
+  height: 100%;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   position: relative;
 }
 
-/* --- Tab Bar --- */
+/* --- Tab Bar (bottom) --- */
 .tab-bar {
   display: flex;
   padding: 0 var(--sp-lg);
   gap: var(--sp-xs);
   background: var(--bg-primary);
-  border-bottom: 1px solid var(--divider);
+  border-top: 1px solid var(--divider);
   flex-shrink: 0;
   position: relative;
   z-index: 5;
@@ -697,22 +695,12 @@ body {
    Utilities & Responsive
    ═══════════════════════════════════════════════════════ */
 
-@media (max-width: 420px) {
-  body { padding: 0; }
-  .device-frame {
-    width: 100vw;
-    height: 100vh;
-    border-radius: 0;
-    border: none;
-    box-shadow: none;
+/* Safe area padding for notched devices */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .screens-container .screen {
+    padding-top: calc(var(--sp-lg) + env(safe-area-inset-top));
   }
-  .dynamic-island { display: none; }
-  .home-indicator { display: none; }
-}
-
-@media (max-height: 880px) and (min-width: 421px) {
-  .device-frame {
-    transform: scale(0.9);
-    transform-origin: center center;
+  .tab-bar {
+    padding-bottom: env(safe-area-inset-bottom);
   }
 }

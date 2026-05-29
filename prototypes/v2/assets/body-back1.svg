@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 420" width="100%" height="100%">
+  <!-- Body Back · Training Post-Session Muscle Map -->
+  <!-- Dark theme · Professional anatomical style -->
+
+  <defs>
+    <style>
+      .muscle-group { opacity: 0.82; transition: opacity 0.3s ease, filter 0.3s ease; cursor: pointer; }
+      .muscle-group:hover { opacity: 1; filter: brightness(1.2); }
+      .body-outline { fill: none; stroke: #2A3A4A; stroke-width: 0.9; opacity: 0.55; }
+      .fiber-detail { fill: none; stroke: #2A3A4A; stroke-width: 0.4; opacity: 0.3; }
+      .head-shape { fill: #1A2530; }
+      .fatigue-very-high { fill: #EF4444; }
+      .fatigue-high { fill: #FB923C; }
+      .fatigue-mid { fill: #FACC15; }
+      .fatigue-low { fill: #4A5566; }
+    </style>
+  </defs>
+
+  <!-- Head & Neck (non-interactive) -->
+  <ellipse class="head-shape" cx="110" cy="38" rx="20" ry="24"/>
+  <rect class="head-shape" x="102" y="60" width="16" height="16" rx="5"/>
+
+  <!-- ═══════════════════════════════════════════════════════
+       POSTERIOR-PULL · 背 / 拉链 · fatigue-low (28%)
+       ═══════════════════════════════════════════════════════ -->
+  <g id="back-posterior-pull" class="muscle-group fatigue-low"
+     data-fatigue-group="posterior-pull" data-label="背 / 拉链">
+
+    <!-- Trapezius -->
+    <path d="M90 68 Q96 64 110 64 Q124 64 130 68 L138 78 Q128 84 110 86 Q92 84 82 78 Z" opacity="0.6"/>
+
+    <!-- Left Latissimus Dorsi -->
+    <path d="M76 90 Q80 86 86 88 L90 94 Q92 106 92 120 L90 142 Q88 154 84 162 Q80 160 78 152 L76 132 Q74 112 76 90Z" opacity="0.55"/>
+    <!-- Right Latissimus Dorsi -->
+    <path d="M144 90 Q140 86 134 88 L130 94 Q128 106 128 120 L130 142 Q132 154 136 162 Q140 160 142 152 L144 132 Q146 112 144 90Z" opacity="0.55"/>
+
+    <!-- Left Rear Deltoid -->
+    <path d="M70 76 Q66 72 68 66 Q74 62 80 64 Q86 68 84 74 Q82 80 76 82 Q72 80 70 76Z" opacity="0.5"/>
+    <!-- Right Rear Deltoid -->
+    <path d="M150 76 Q154 72 152 66 Q146 62 140 64 Q134 68 136 74 Q138 80 144 82 Q148 80 150 76Z" opacity="0.5"/>
+
+    <!-- Rhomboids / Mid-Back -->
+    <path d="M96 86 Q100 82 110 82 Q120 82 124 86 L124 118 Q120 124 110 124 Q100 124 96 118Z" opacity="0.45"/>
+
+    <!-- Left Forearm / Bicep (pull chain) -->
+    <path d="M62 98 Q58 106 58 118 L58 144 Q58 154 60 162 L68 162 Q70 154 70 144 L70 118 Q70 106 68 98 Q66 94 62 98Z" opacity="0.45"/>
+    <!-- Right Forearm / Bicep (pull chain) -->
+    <path d="M158 98 Q162 106 162 118 L162 144 Q162 154 160 162 L152 162 Q150 154 150 144 L150 118 Q150 106 152 98 Q154 94 158 98Z" opacity="0.45"/>
+
+    <!-- Muscle fiber details - Lats -->
+    <path class="fiber-detail" d="M78 98 Q82 96 86 98"/>
+    <path class="fiber-detail" d="M78 110 Q82 108 86 110"/>
+    <path class="fiber-detail" d="M78 122 Q82 120 86 122"/>
+    <path class="fiber-detail" d="M142 98 Q138 96 134 98"/>
+    <path class="fiber-detail" d="M142 110 Q138 108 134 110"/>
+    <path class="fiber-detail" d="M142 122 Q138 120 134 122"/>
+    <!-- Trap fibers -->
+    <path class="fiber-detail" d="M94 70 Q102 68 110 68 Q118 68 126 70"/>
+    <path class="fiber-detail" d="M90 74 Q100 72 110 72 Q120 72 130 74"/>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════
+       CORE · 核心 (后侧) · fatigue-mid (62%)
+       ═══════════════════════════════════════════════════════ -->
+  <g id="back-core" class="muscle-group fatigue-mid"
+     data-fatigue-group="core" data-label="核心">
+
+    <!-- Erector Spinae / Lower Back -->
+    <path d="M100 128 Q104 126 110 126 Q116 126 120 128 L122 162 Q118 170 110 172 Q102 170 98 162Z" opacity="0.55"/>
+
+    <!-- Left Deep Trunk Stabilizer -->
+    <path d="M88 144 Q86 148 86 156 L88 168 Q90 172 94 170 L98 168 L98 148 Q96 144 92 142 Q90 142 88 144Z" opacity="0.35"/>
+    <!-- Right Deep Trunk Stabilizer -->
+    <path d="M132 144 Q134 148 134 156 L132 168 Q130 172 126 170 L122 168 L122 148 Q124 144 128 142 Q130 142 132 144Z" opacity="0.35"/>
+
+    <!-- Fiber details - Erectors -->
+    <line class="fiber-detail" x1="110" y1="130" x2="110" y2="168" stroke-dasharray="2,3"/>
+    <path class="fiber-detail" d="M104 134 Q106 148 104 162"/>
+    <path class="fiber-detail" d="M116 134 Q114 148 116 162"/>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════
+       POSTERIOR-CHAIN · 腿 / 臀链 · fatigue-very-high (88%)
+       ═══════════════════════════════════════════════════════ -->
+  <g id="back-posterior-chain" class="muscle-group fatigue-very-high"
+     data-fatigue-group="posterior-chain" data-label="腿 / 臀链">
+
+    <!-- Left Gluteus -->
+    <path d="M84 172 Q80 168 82 162 Q88 156 98 158 Q104 160 106 166 L106 180 Q102 186 94 186 Q86 184 84 172Z" opacity="0.9"/>
+    <!-- Right Gluteus -->
+    <path d="M136 172 Q140 168 138 162 Q132 156 122 158 Q116 160 114 166 L114 180 Q118 186 126 186 Q134 184 136 172Z" opacity="0.9"/>
+
+    <!-- Left Hamstring -->
+    <path d="M84 190 Q80 198 80 212 L80 252 Q80 272 82 284 L90 284 Q94 272 94 252 L94 212 Q94 198 92 190 Q90 186 84 190Z" opacity="0.8"/>
+    <!-- Right Hamstring -->
+    <path d="M136 190 Q140 198 140 212 L140 252 Q140 272 138 284 L130 284 Q126 272 126 252 L126 212 Q126 198 128 190 Q130 186 136 190Z" opacity="0.8"/>
+
+    <!-- Left Hamstring Medial -->
+    <path d="M94 192 Q98 198 100 212 L100 248 Q100 264 98 274 L94 278 Q92 270 92 256 L92 216 Q92 198 94 192Z" opacity="0.6"/>
+    <!-- Right Hamstring Medial -->
+    <path d="M126 192 Q122 198 120 212 L120 248 Q120 264 122 274 L126 278 Q128 270 128 256 L128 216 Q128 198 126 192Z" opacity="0.6"/>
+
+    <!-- Left Calf (Gastrocnemius) -->
+    <path d="M80 292 Q78 300 78 316 L78 350 Q78 366 80 378 L90 378 Q92 366 92 350 L92 316 Q92 300 90 292 Q88 288 80 292Z" opacity="0.6"/>
+    <!-- Right Calf (Gastrocnemius) -->
+    <path d="M140 292 Q142 300 142 316 L142 350 Q142 366 140 378 L130 378 Q128 366 128 350 L128 316 Q128 300 130 292 Q132 288 140 292Z" opacity="0.6"/>
+
+    <!-- Muscle fiber details - Glute -->
+    <path class="fiber-detail" d="M86 166 Q92 162 98 166"/>
+    <path class="fiber-detail" d="M86 172 Q92 168 98 172"/>
+    <path class="fiber-detail" d="M122 166 Q128 162 134 166"/>
+    <path class="fiber-detail" d="M122 172 Q128 168 134 172"/>
+    <!-- Hamstring fibers -->
+    <path class="fiber-detail" d="M82 214 Q86 212 90 214"/>
+    <path class="fiber-detail" d="M82 234 Q86 232 90 234"/>
+    <path class="fiber-detail" d="M82 254 Q86 252 90 254"/>
+    <path class="fiber-detail" d="M130 214 Q134 212 138 214"/>
+    <path class="fiber-detail" d="M130 234 Q134 232 138 234"/>
+    <path class="fiber-detail" d="M130 254 Q134 252 138 254"/>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════
+       ANTERIOR-PUSH · 胸 / 前三角 (后面微量：三头肌) · fatigue-high (82%)
+       ═══════════════════════════════════════════════════════ -->
+  <g id="back-anterior-push" class="muscle-group fatigue-high"
+     data-fatigue-group="anterior-push" data-label="胸 / 前三角">
+
+    <!-- Left Triceps -->
+    <path d="M62 100 Q58 108 58 120 L58 142 Q58 152 60 158 L68 158 Q70 152 70 142 L70 120 Q70 108 68 100 Q66 96 62 100Z" opacity="0.45"/>
+    <!-- Right Triceps -->
+    <path d="M158 100 Q162 108 162 120 L162 142 Q162 152 160 158 L152 158 Q150 152 150 142 L150 120 Q150 108 152 100 Q154 96 158 100Z" opacity="0.45"/>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════
+       STRUCTURAL OUTLINE (non-interactive)
+       ═══════════════════════════════════════════════════════ -->
+  <g class="body-outline">
+    <!-- Torso -->
+    <path d="M76 76 Q66 70 64 78 Q60 90 58 106 L56 132 Q54 152 56 172 L60 176 Q68 180 80 180 L90 178 Q100 176 104 174 L110 172 L116 174 Q120 176 130 178 L140 180 Q152 180 160 176 L164 172 Q166 152 164 132 L162 106 Q160 90 156 78 Q154 70 144 76"/>
+    <!-- Shoulder blades outline -->
+    <path d="M80 86 Q86 82 94 84 L96 90 Q96 106 94 118 Q90 122 84 118 Q80 110 80 86Z"/>
+    <path d="M140 86 Q134 82 126 84 L124 90 Q124 106 126 118 Q130 122 136 118 Q140 110 140 86Z"/>
+    <!-- Spine -->
+    <path d="M110 66 L110 172" stroke-dasharray="2,4" opacity="0.35"/>
+    <!-- Hips -->
+    <path d="M80 180 Q94 184 110 184 Q126 184 140 180"/>
+    <!-- Left Leg -->
+    <path d="M80 180 Q76 188 74 208 L74 252 Q74 280 76 298 Q78 308 80 322 L80 378 Q80 390 84 396 L92 396 Q96 390 96 378 L98 322 Q100 298 102 280 L104 252 Q106 222 104 198 Q102 184 98 180"/>
+    <!-- Right Leg -->
+    <path d="M140 180 Q144 188 146 208 L146 252 Q146 280 144 298 Q142 308 140 322 L140 378 Q140 390 136 396 L128 396 Q124 390 124 378 L122 322 Q120 298 118 280 L116 252 Q114 222 116 198 Q118 184 122 180"/>
+    <!-- Left Arm -->
+    <path d="M64 78 Q58 86 56 100 L52 132 Q50 156 50 180 L50 200 Q50 210 54 214"/>
+    <!-- Right Arm -->
+    <path d="M156 78 Q162 86 164 100 L168 132 Q170 156 170 180 L170 200 Q170 210 166 214"/>
+  </g>
+</svg>

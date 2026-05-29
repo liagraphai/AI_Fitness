@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Training Post-Session · Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0B0F14">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+</head>
+<body>
+
+<div class="device-frame">
+  <!-- Dynamic Island -->
+  <div class="dynamic-island"></div>
+
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span class="time">18:34</span>
+    <span class="icons">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M1 4h1v8H1V4zm3-2h1v10H4V2zm3-2h1v12H7V0zm3 3h1v9h-1V3zm3 2h1v7h-1V5z" opacity=".85"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2C5.2 2 2.7 3.1 1 5l1.4 1.4C3.8 4.9 5.8 4 8 4s4.2.9 5.6 2.4L15 5c-1.7-1.9-4.2-3-7-3zm0 4c-1.7 0-3.2.7-4.2 1.8L5.2 9.2C5.9 8.5 6.9 8 8 8s2.1.5 2.8 1.2l1.4-1.4C11.2 6.7 9.7 6 8 6zm0 4c-.8 0-1.6.3-2.1.9L8 13l2.1-2.1C9.6 10.3 8.8 10 8 10z" opacity=".85"/></svg>
+      <svg width="22" height="12" viewBox="0 0 22 12" fill="currentColor"><rect x="1" y="1" width="18" height="10" rx="2" stroke="currentColor" stroke-width="1" fill="none" opacity=".5"/><rect x="20" y="4" width="1.5" height="4" rx=".75" opacity=".4"/><rect x="2" y="2" width="14" height="8" rx="1" opacity=".85"/></svg>
+    </span>
+  </div>
+
+  <!-- App Container -->
+  <div class="app-container">
+    <!-- Tab Bar -->
+    <nav class="tab-bar">
+      <button class="tab-btn active" data-tab="overview">总览</button>
+      <button class="tab-btn" data-tab="exercises">动作</button>
+      <button class="tab-btn" data-tab="body">身体</button>
+    </nav>
+
+    <!-- Screens Container (stacked for smooth transitions) -->
+    <div class="screens-container">
+
+      <!-- ═══════════════ Screen 1: Overview ═══════════════ -->
+      <section id="screen-overview" class="screen active">
+
+        <!-- Meta Row -->
+        <div class="overview-meta">
+          <span>2026.05.20 · Tue 18:32</span>
+          <span>Hyrox Simulation · 32:14</span>
+        </div>
+
+        <!-- Hero Number -->
+        <div class="hero-section">
+          <div class="hero-number">148<small>avg</small></div>
+          <div class="hero-stats">
+            <span>Peak <span class="peak-value">178</span></span>
+            <span>· 189 kcal</span>
+          </div>
+        </div>
+
+        <!-- Intensity Chart + Action Strip (same frame per spec) -->
+        <div class="chart-container">
+          <div class="chart-wrap">
+            <canvas id="intensity-chart"></canvas>
+          </div>
+          <div id="action-strip" class="action-strip"></div>
+        </div>
+
+        <!-- Zone Legend -->
+        <div class="zone-legend">
+          <span class="z1">Z1</span>
+          <span class="z2">Z2</span>
+          <span class="z3">Z3</span>
+          <span class="z4">Z4</span>
+          <span class="z5">Z5</span>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-label">TRIMP</div>
+            <div class="metric-value">87</div>
+            <div class="metric-hint">综合训练负荷</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Z2 时长</div>
+            <div class="metric-value">8:30</div>
+            <div class="metric-hint">有氧基础区时长</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">恢复预估</div>
+            <div class="metric-value">24<small>h</small></div>
+            <div class="metric-hint">建议休息时间</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">完成度</div>
+            <div class="metric-value">80<small>%</small></div>
+            <div class="metric-hint">动作完成比例</div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ═══════════════ Screen 2: Exercises ═══════════════ -->
+      <section id="screen-exercises" class="screen">
+        <div class="screen-title">动作详情</div>
+        <div id="exercise-list"></div>
+      </section>
+
+      <!-- ═══════════════ Screen 3: Body ═══════════════ -->
+      <section id="screen-body" class="screen">
+
+        <!-- Score -->
+        <div class="score-section">
+          <div class="score-number">82 <span>/ 100</span></div>
+          <div class="score-label">综合表现得分</div>
+          <div class="score-tag">⚡ 高强度功能性</div>
+        </div>
+
+        <!-- Body Map -->
+        <div class="body-map-section">
+          <div class="body-map-container">
+            <div class="body-map-item">
+              <img src="assets/body_front.png" alt="Front body muscle map">
+              <!-- Clickable hotspots for fatigue group interaction -->
+              <div class="body-hotspot" data-fatigue-group="anterior-push" style="top:12%;left:15%;width:70%;height:18%"></div>
+              <div class="body-hotspot" data-fatigue-group="core" style="top:30%;left:25%;width:50%;height:15%"></div>
+              <div class="body-hotspot" data-fatigue-group="posterior-chain" style="top:45%;left:10%;width:80%;height:45%"></div>
+              <div class="body-hotspot" data-fatigue-group="posterior-pull" style="top:14%;left:0%;width:20%;height:30%"></div>
+              <div class="body-hotspot" data-fatigue-group="posterior-pull" style="top:14%;right:0%;left:auto;width:20%;height:30%"></div>
+              <div class="body-map-label">正面</div>
+            </div>
+            <div class="body-map-item">
+              <img src="assets/body_back.png" alt="Back body muscle map">
+              <div class="body-hotspot" data-fatigue-group="posterior-pull" style="top:12%;left:15%;width:70%;height:22%"></div>
+              <div class="body-hotspot" data-fatigue-group="core" style="top:34%;left:30%;width:40%;height:12%"></div>
+              <div class="body-hotspot" data-fatigue-group="posterior-chain" style="top:46%;left:10%;width:80%;height:44%"></div>
+              <div class="body-hotspot" data-fatigue-group="anterior-push" style="top:14%;left:0%;width:20%;height:28%"></div>
+              <div class="body-hotspot" data-fatigue-group="anterior-push" style="top:14%;right:0%;left:auto;width:20%;height:28%"></div>
+              <div class="body-map-label">背面</div>
+            </div>
+          </div>
+          <!-- 5-tier color legend -->
+          <div class="body-legend">
+            <span class="legend-chip"><i style="background: var(--z5)"></i>主刺激</span>
+            <span class="legend-chip"><i style="background: var(--z4)"></i>次</span>
+            <span class="legend-chip"><i style="background: var(--z3)"></i>参与</span>
+            <span class="legend-chip"><i style="background: var(--fatigue-rest)"></i>恢复中</span>
+            <span class="legend-chip"><i style="background: var(--fatigue-none)"></i>未练</span>
+          </div>
+        </div>
+
+        <!-- Fatigue Bars -->
+        <div class="fatigue-section">
+          <div class="section-label">肌群疲劳</div>
+          <div id="fatigue-bars"></div>
+        </div>
+
+        <!-- Suggestions -->
+        <div class="suggestions-section">
+          <div class="section-label">下次训练建议</div>
+          <div id="suggestions-list"></div>
+        </div>
+
+      </section>
+
+    </div><!-- /screens-container -->
+
+  </div><!-- /app-container -->
+
+  <!-- Home Indicator -->
+  <div class="home-indicator"></div>
+</div><!-- /device-frame -->
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="chart.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
