@@ -109,7 +109,8 @@
         <!-- Score -->
         <div class="score-section">
           <div class="score-number">82 <span>/ 100</span></div>
-          <div class="score-label">High Functional Intensity</div>
+          <div class="score-label">综合表现得分</div>
+          <div class="score-tag">⚡ 高强度功能性</div>
         </div>
 
         <!-- Body Map -->
@@ -117,12 +118,20 @@
           <div class="body-map-container">
             <div class="body-map-item">
               <img src="assets/body_front.png" alt="Front body muscle map">
-              <div class="body-map-label">FRONT</div>
+              <div class="body-map-label">正面</div>
             </div>
             <div class="body-map-item">
               <img src="assets/body_back.png" alt="Back body muscle map">
-              <div class="body-map-label">BACK</div>
+              <div class="body-map-label">背面</div>
             </div>
+          </div>
+          <!-- 5-tier color legend -->
+          <div class="body-legend">
+            <span class="legend-chip"><i style="background: var(--z5)"></i>主刺激</span>
+            <span class="legend-chip"><i style="background: var(--z4)"></i>次</span>
+            <span class="legend-chip"><i style="background: var(--z3)"></i>参与</span>
+            <span class="legend-chip"><i style="background: var(--fatigue-rest)"></i>恢复中</span>
+            <span class="legend-chip"><i style="background: var(--fatigue-none)"></i>未练</span>
           </div>
         </div>
 
@@ -134,7 +143,7 @@
 
         <!-- Suggestions -->
         <div class="suggestions-section">
-          <div class="section-label">Next Session Guidance</div>
+          <div class="section-label">下次训练建议</div>
           <div id="suggestions-list"></div>
         </div>
 

@@ -5,6 +5,7 @@
 let mainChart = null;
 let activeTab = 'overview';
 let bodyTabAnimated = false;
+let activeFatigueGroup = null; // Currently highlighted fatigue group
 
 // --- Tab Navigation ---
 function switchTab(tabId) {
@@ -56,8 +57,8 @@ function clearTemporaryStates() {
   document.querySelectorAll('.expanded').forEach(el => {
     el.classList.remove('expanded');
   });
-  // Remove fatigue highlights
-  clearMuscleHighlight();
+  // Clear fatigue group highlight
+  clearFatigueHighlight();
 }
 
 // --- Action Strip Click → Navigate to Exercise ---
@@ -67,12 +68,10 @@ function navigateToExercise(exerciseId) {
   setTimeout(() => {
     const card = document.querySelector(`[data-exercise-id="${exerciseId}"]`);
     if (card) {
-      // Get the screen container and scroll within it
       const screen = document.getElementById('screen-exercises');
-      const cardTop = card.offsetTop - 60; // offset for padding
+      const cardTop = card.offsetTop - 60;
       screen.scrollTo({ top: cardTop, behavior: 'smooth' });
 
-      // Brief highlight
       setTimeout(() => {
         card.classList.add('highlight-pulse');
         setTimeout(() => card.classList.remove('highlight-pulse'), 1800);
@@ -90,27 +89,61 @@ function animateBodyTab() {
     bar.style.width = bar.dataset.width;
   });
 
-  // Reveal body map images
+  // Show body map images with fade-in
+  document.querySelectorAll('.body-map-item img').forEach(img => {
+    img.classList.add('visible');
+  });
+
   if (!bodyTabAnimated) {
     bodyTabAnimated = true;
-    const bodyImages = document.querySelectorAll('.body-map-item img');
-    bodyImages.forEach((img, i) => {
-      setTimeout(() => {
-        img.classList.add('visible');
-      }, i * 150);
-    });
   }
 }
 
-// --- Muscle Group Hover/Tap ---
-function highlightMuscle(muscleId) {
-  document.querySelectorAll('.fatigue-row').forEach(r => {
-    r.classList.toggle('active', r.dataset.muscle === muscleId);
+// ═══════════════════════════════════════════════════════
+// Fatigue Group Interaction (SVG ↔ Bar bidirectional)
+// ═══════════════════════════════════════════════════════
+
+function highlightFatigueGroup(groupId) {
+  // If tapping the same group, toggle off
+  if (activeFatigueGroup === groupId) {
+    clearFatigueHighlight();
+    return;
+  }
+
+  activeFatigueGroup = groupId;
+
+  // --- Highlight fatigue bar row ---
+  document.querySelectorAll('.fatigue-row').forEach(row => {
+    if (row.dataset.fatigueGroup === groupId) {
+      row.classList.add('is-active');
+    } else {
+      row.classList.remove('is-active');
+    }
+  });
+
+  // --- Highlight SVG muscle groups ---
+  document.querySelectorAll('.muscle-group').forEach(g => {
+    if (g.dataset.fatigueGroup === groupId) {
+      g.classList.add('is-active');
+      g.classList.remove('is-dimmed');
+    } else {
+      g.classList.remove('is-active');
+      g.classList.add('is-dimmed');
+    }
   });
 }
 
-function clearMuscleHighlight() {
-  document.querySelectorAll('.fatigue-row.active').forEach(r => r.classList.remove('active'));
+function clearFatigueHighlight() {
+  activeFatigueGroup = null;
+
+  document.querySelectorAll('.fatigue-row.is-active').forEach(row => {
+    row.classList.remove('is-active');
+  });
+
+  document.querySelectorAll('.muscle-group').forEach(g => {
+    g.classList.remove('is-active');
+    g.classList.remove('is-dimmed');
+  });
 }
 
 // --- Page Load Animation ---
@@ -166,12 +199,18 @@ function buildFatigueBars() {
   const container = document.getElementById('fatigue-bars');
   if (!container) return;
 
-  container.innerHTML = MUSCLE_GROUPS.map(mg => `
-    <div class="fatigue-row" data-muscle="${mg.id}"
-         onmouseenter="highlightMuscle('${mg.id}')"
-         onmouseleave="clearMuscleHighlight()"
-         ontouchstart="highlightMuscle('${mg.id}')"
-         ontouchend="clearMuscleHighlight()">
+  // Map from MUSCLE_GROUPS data-id to fatigue-group identifier
+  const groupMap = {
+    legs: 'posterior-chain',
+    chest: 'anterior-push',
+    core: 'core',
+    back: 'posterior-pull'
+  };
+
+  container.innerHTML = MUSCLE_GROUPS.map(mg => {
+    const fatigueGroup = groupMap[mg.id] || mg.id;
+    return `
+    <div class="fatigue-row" data-muscle="${mg.id}" data-fatigue-group="${fatigueGroup}">
       <div class="fatigue-label">${mg.label}</div>
       <div class="fatigue-bar-track">
         <div class="fatigue-bar-fill fatigue-${mg.status}"
@@ -180,8 +219,8 @@ function buildFatigueBars() {
       </div>
       <div class="fatigue-value">${mg.fatigue}%</div>
       ${mg.fatigue < 30 ? '<div class="fatigue-badge">\u63A8\u8350</div>' : ''}
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
 }
 
 function buildSuggestions() {
@@ -219,6 +258,43 @@ function buildActionStrip() {
   }).join('');
 }
 
+// --- Bind SVG Muscle Group Click Events ---
+function bindMuscleGroupClicks() {
+  document.querySelectorAll('.muscle-group').forEach(g => {
+    g.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const group = this.dataset.fatigueGroup;
+      if (group) {
+        highlightFatigueGroup(group);
+      }
+    });
+  });
+}
+
+// --- Bind Fatigue Bar Click Events ---
+function bindFatigueBarClicks() {
+  document.getElementById('fatigue-bars').addEventListener('click', function(e) {
+    const row = e.target.closest('.fatigue-row');
+    if (row) {
+      const group = row.dataset.fatigueGroup;
+      if (group) {
+        highlightFatigueGroup(group);
+      }
+    }
+  });
+}
+
+// --- Click outside to clear ---
+function bindBodyScreenDismiss() {
+  const bodyScreen = document.getElementById('screen-body');
+  bodyScreen.addEventListener('click', function(e) {
+    // Only clear if clicking on the screen background (not on a row or SVG group)
+    if (!e.target.closest('.fatigue-row') && !e.target.closest('.muscle-group')) {
+      clearFatigueHighlight();
+    }
+  });
+}
+
 // --- Initialize ---
 document.addEventListener('DOMContentLoaded', function() {
   // Build dynamic content
@@ -231,6 +307,11 @@ document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
+
+  // Bind fatigue interaction (SVG ↔ bars)
+  bindMuscleGroupClicks();
+  bindFatigueBarClicks();
+  bindBodyScreenDismiss();
 
   // Page load animation
   setTimeout(initPageAnimations, 200);

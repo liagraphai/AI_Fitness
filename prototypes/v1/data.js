@@ -7,7 +7,7 @@ const SESSION = {
   date: '2026.05.20',
   day: 'Tue',
   time: '18:32',
-  type: 'Hyrox Simulation',
+  type: 'Hyrox 模拟',
   duration: '32:14',
   durationSec: 1934,
   avgIntensity: 148,
@@ -19,7 +19,7 @@ const SESSION = {
   completion: 80,
   score: 82,
   scoreMax: 100,
-  scoreLabel: 'High Functional Intensity'
+  scoreLabel: '综合表现得分'
 };
 
 const EXERCISES = [
@@ -61,7 +61,7 @@ const EXERCISES = [
     peakZone: 5,
     completion: 92,
     alert: true,
-    alertText: 'Last set 11 / 12 · Possible form breakdown',
+    alertText: '最后一组完成 11 / 12 · 峰值进入 Z5 · 存在动作变形风险',
     // Sustained high plateau with peak
     curve: [140, 150, 160, 167, 172, 176, 178, 176, 173, 168, 162]
   },
@@ -114,6 +114,10 @@ const SUGGESTIONS = [
   {
     icon: 'alert',
     text: 'Thruster 最后一组完成 11 / 12，下次建议降低负重或减少每组 reps，优先保证动作质量。'
+  },
+  {
+    icon: 'shield',
+    text: '本次 Z4–Z5 区间占比较高，下一次训练可降低冲刺密度，安排技术或低强度容量训练。'
   }
 ];
 

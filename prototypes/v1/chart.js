@@ -122,7 +122,7 @@ function initMainChart(canvasId) {
               return `${context[0].label} · ${point.exercise}`;
             },
             label: function(context) {
-              return `Intensity ${context.raw}`;
+              return `强度值 ${context.raw}`;
             }
           }
         }
