@@ -1,0 +1,81 @@
+/* ═══════════════════════════════════════════════════════
+   Design Tokens · AI Fitness Training Demo
+   Based on: 设计风格.html specifications
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+  /* --- Background Layers --- */
+  --bg-primary:    #0B0F14;
+  --bg-card:       #141A22;
+  --bg-elevated:   #1C2530;
+  --bg-glass:      rgba(20, 26, 34, 0.85);
+
+  /* --- Foreground / Text --- */
+  --fg-primary:    #E8EEF5;
+  --fg-secondary:  #8A95A4;
+  --fg-muted:      #4A5566;
+
+  /* --- Border / Divider --- */
+  --border:        #243140;
+  --divider:       #1A2330;
+
+  /* --- Zone Colors (5-level intensity) --- */
+  --z1:            #6BB6FF;
+  --z2:            #4ADE80;
+  --z3:            #FACC15;
+  --z4:            #FB923C;
+  --z5:            #EF4444;
+
+  /* --- Brand Accent --- */
+  --accent:        #00E5FF;
+  --accent-soft:   rgba(0, 229, 255, 0.12);
+
+  /* --- Semantic --- */
+  --warning:       #F59E0B;
+  --danger:        #EF4444;
+  --danger-soft:   rgba(239, 68, 68, 0.10);
+  --danger-glow:   rgba(239, 68, 68, 0.06);
+  --success:       #4ADE80;
+
+  /* --- Fatigue 5-level --- */
+  --fatigue-high:  #EF4444;
+  --fatigue-mid:   #FB923C;
+  --fatigue-low:   #FACC15;
+  --fatigue-rest:  #4ADE80;
+  --fatigue-none:  #4A5566;
+
+  /* --- Typography --- */
+  --font-ui:       'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-data:     'JetBrains Mono', 'SF Mono', 'Menlo', monospace;
+
+  /* --- Font Sizes --- */
+  --fs-hero:       56px;
+  --fs-metric:     22px;
+  --fs-title:      16px;
+  --fs-body:       13px;
+  --fs-caption:    11px;
+  --fs-micro:      10px;
+  --fs-unit:       18px;
+
+  /* --- Spacing (4pt grid) --- */
+  --sp-xs:         4px;
+  --sp-sm:         8px;
+  --sp-md:         12px;
+  --sp-lg:         16px;
+  --sp-xl:         20px;
+  --sp-xxl:        24px;
+  --sp-xxxl:       32px;
+
+  /* --- Radius --- */
+  --r-card:        12px;
+  --r-metric:      10px;
+  --r-chart:       10px;
+  --r-chip:        6px;
+  --r-full:        9999px;
+
+  /* --- Transitions --- */
+  --t-fast:        0.15s ease;
+  --t-normal:      0.25s ease-out;
+  --t-slow:        0.4s ease-out;
+  --t-chart:       0.6s ease-out;
+}
